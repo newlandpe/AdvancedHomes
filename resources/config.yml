@@ -1,3 +1,5 @@
+# Configuration for AdvancedHomes
+
 # Fallback locale used when a player's client locale is unavailable.
 language: en_US
 
