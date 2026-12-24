@@ -1,5 +1,7 @@
 # AdvancedHomes
 
+[![Build](https://github.com/newlandpe/AdvancedHomes/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/newlandpe/AdvancedHomes/actions/workflows/build.yml)
+
 AdvancedHomes is a PocketMine-MP plugin that lets players create, manage, and teleport to named homes through forms.
 
 ## Features
