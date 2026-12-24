@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace ChernegaSergiy\AdvancedHomes;
+namespace Newlandpe\AdvancedHomes;
 
-use ChernegaSergiy\AdvancedHomes\Command\DeleteHomeCommand;
-use ChernegaSergiy\AdvancedHomes\Command\HomeCommand;
-use ChernegaSergiy\AdvancedHomes\Command\SetHomeCommand;
+use Newlandpe\AdvancedHomes\Command\DeleteHomeCommand;
+use Newlandpe\AdvancedHomes\Command\HomeCommand;
+use Newlandpe\AdvancedHomes\Command\SetHomeCommand;
 use Newlandpe\Language\PluginTranslator;
 use pocketmine\plugin\PluginBase;
 use poggit\libasynql\DataConnector;

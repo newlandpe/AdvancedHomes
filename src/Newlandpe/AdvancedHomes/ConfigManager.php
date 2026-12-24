@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace ChernegaSergiy\AdvancedHomes;
+namespace Newlandpe\AdvancedHomes;
 
 use Newlandpe\Language\PluginTranslator;
 use pocketmine\player\Player;

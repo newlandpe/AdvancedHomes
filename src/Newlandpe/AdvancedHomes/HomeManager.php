@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace ChernegaSergiy\AdvancedHomes;
+namespace Newlandpe\AdvancedHomes;
 
 use pocketmine\player\Player;
 

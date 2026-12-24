@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace ChernegaSergiy\AdvancedHomes\Command;
+namespace Newlandpe\AdvancedHomes\Command;
 
-use ChernegaSergiy\AdvancedHomes\Main;
+use Newlandpe\AdvancedHomes\Main;
 use pocketmine\command\Command;
 use pocketmine\command\CommandSender;
 use pocketmine\player\Player;

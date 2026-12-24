@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace ChernegaSergiy\AdvancedHomes;
+namespace Newlandpe\AdvancedHomes;
 
 use Newlandpe\BossBar\BossBar;
 use pocketmine\event\Listener;
