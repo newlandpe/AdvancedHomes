@@ -64,7 +64,10 @@ Home data is stored in `plugin_data/AdvancedHomes/homes.db`. The database type i
 
 Contributions are welcome and appreciated! Here's how you can contribute:
 
-1. Fork the project.
-2. Create a feature branch (`git checkout -b feature/my-change`).
-3. Commit your changes.
-4. Push the branch and open a pull request.
+1. Fork the project
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+Please make sure to update tests as appropriate and adhere to the existing coding style.
