@@ -43,12 +43,11 @@ final class ConfigManager {
 
 		foreach ($this->rankProviders as $provider) {
 			$rankName = $provider->getRankName($player);
-			$providerLimits = $rankLimits[$provider->getName()] ?? null;
-			if ($rankName === null || !is_array($providerLimits) || !array_key_exists($rankName, $providerLimits)) {
+			if ($rankName === null || !array_key_exists($rankName, $rankLimits)) {
 				continue;
 			}
 
-			$maxHomes = max($maxHomes, (int) $providerLimits[$rankName]);
+			$maxHomes = max($maxHomes, (int) $rankLimits[$rankName]);
 		}
 
 		return $maxHomes;

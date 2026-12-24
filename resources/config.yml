@@ -11,9 +11,7 @@ database:
 
 home_limits:
   default: 2
-  ranks:
-    RankSystem: {}
-    PurePerms: {}
+  ranks: {}
 
 banned_worlds:
   - spawn

@@ -21,7 +21,7 @@ AdvancedHomes is a PocketMine-MP plugin that lets players create, manage, and te
 | `/sethome` | `advancedhomes.command.sethome` | `true` | Open the form to create a home at your current location. |
 | `/delhome` | `advancedhomes.command.delhome` | `true` | Open the home deletion form. |
 
-Home limits are configured by rank name in `config.yml`. RankSystem and PurePerms are optional integrations; configure only the providers installed on your server. If both are installed, the highest matching configured rank limit is used.
+Home limits are configured in one shared rank-name table in `config.yml`. RankSystem and PurePerms are optional integrations; either or both can provide the player's rank. If both are installed, the highest matching configured rank limit is used.
 When upgrading an existing installation, add the `home_limits` section shown below; the previous `permissions.default_limit` remains a fallback until then, while old permission-based count entries are no longer used.
 
 ## Installation
@@ -51,10 +51,8 @@ database:
 home_limits:
   default: 2
   ranks:
-    RankSystem:
-      VIP: 5
-    PurePerms:
-      vip: 5
+    VIP: 5
+    vip: 5
 
 banned_worlds:
   - spawn
@@ -64,7 +62,7 @@ teleport:
   countdown_seconds: 6
 ```
 
-Home data is stored in `plugin_data/AdvancedHomes/homes.db`. The database type is SQLite. Rank names under `home_limits.ranks` must match the names used by the selected rank plugin.
+Home data is stored in `plugin_data/AdvancedHomes/homes.db`. The database type is SQLite. Rank names under `home_limits.ranks` must match the names returned by RankSystem or PurePerms.
 
 ## Contributing
 
