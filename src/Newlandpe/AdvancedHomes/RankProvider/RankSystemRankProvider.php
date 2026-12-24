@@ -11,10 +11,6 @@ final class RankSystemRankProvider implements RankProvider {
 	public function __construct(private object $rankSystem) {
 	}
 
-	public function getName() : string {
-		return "RankSystem";
-	}
-
 	public function getRankName(Player $player) : ?string {
 		if (!method_exists($this->rankSystem, "getSessionManager")) {
 			return null;

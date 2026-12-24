@@ -8,7 +8,5 @@ use pocketmine\player\Player;
 
 interface RankProvider {
 
-	public function getName() : string;
-
 	public function getRankName(Player $player) : ?string;
 }

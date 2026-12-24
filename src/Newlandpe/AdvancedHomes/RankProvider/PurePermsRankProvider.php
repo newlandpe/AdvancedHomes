@@ -11,10 +11,6 @@ final class PurePermsRankProvider implements RankProvider {
 	public function __construct(private object $purePerms) {
 	}
 
-	public function getName() : string {
-		return "PurePerms";
-	}
-
 	public function getRankName(Player $player) : ?string {
 		if (!method_exists($this->purePerms, "getUserDataMgr")) {
 			return null;
