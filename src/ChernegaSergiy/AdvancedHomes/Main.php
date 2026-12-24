@@ -27,7 +27,6 @@ final class Main extends PluginBase {
 	protected function onEnable() : void {
 		$this->saveDefaultConfig();
 		$this->saveResource("locales/en_US.yml");
-		$this->saveResource("locales/ru_RU.yml");
 		$this->saveResource("locales/uk_UA.yml");
 
 		$this->translator = PluginTranslator::fromDirectory(
