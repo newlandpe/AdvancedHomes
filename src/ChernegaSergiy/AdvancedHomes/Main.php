@@ -26,12 +26,12 @@ final class Main extends PluginBase {
 
 	protected function onEnable() : void {
 		$this->saveDefaultConfig();
-		$this->saveResource("locales/en_US.yml");
-		$this->saveResource("locales/uk_UA.yml");
+		$this->saveResource("languages/en_US.yml");
+		$this->saveResource("languages/uk_UA.yml");
 
 		$this->translator = PluginTranslator::fromDirectory(
 			$this,
-			$this->getDataFolder() . "locales",
+			$this->getDataFolder() . "languages",
 			defaultLocale: (string) $this->getConfig()->get("language", "en_US")
 		);
 
