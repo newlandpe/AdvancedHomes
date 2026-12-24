@@ -17,9 +17,9 @@ AdvancedHomes is a PocketMine-MP plugin that lets players create, manage, and te
 
 | Command | Permission | Default | Description |
 | --- | --- | --- | --- |
-| `/home` | `advancedhomes.home` | `true` | Open the home selection form. |
-| `/sethome` | `advancedhomes.sethome` | `true` | Open the form to create a home at your current location. |
-| `/delhome` | `advancedhomes.delhome` | `true` | Open the home deletion form. |
+| `/home` | `advancedhomes.command.home` | `true` | Open the home selection form. |
+| `/sethome` | `advancedhomes.command.sethome` | `true` | Open the form to create a home at your current location. |
+| `/delhome` | `advancedhomes.command.delhome` | `true` | Open the home deletion form. |
 
 Home limit permissions are configured in `config.yml`. The default configuration includes `advancedhomes.count.3`, `advancedhomes.count.5`, and `advancedhomes.count.10`.
 
