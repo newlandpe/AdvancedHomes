@@ -6,11 +6,11 @@ author: ChernegaSergiy
 
 permissions:
   advancedhomes.home:
-    description: Allows using /home
+    description: Allows a player to open the home teleport menu
     default: true
   advancedhomes.sethome:
-    description: Allows using /sethome
+    description: Allows a player to create a home at their current location
     default: true
   advancedhomes.delhome:
-    description: Allows using /delhome
+    description: Allows a player to open the home deletion menu
     default: true
