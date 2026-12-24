@@ -1,0 +1,13 @@
+---
+build-by-default: true
+branches:
+- main
+projects:
+  AdvancedHomes:
+    path: ""
+    libs:
+      - src: poggit/libasynql/libasynql
+        version: ^4.0
+      - src: newlandpe/libBossBar/libBossBar
+        version: ^0.1
+...
