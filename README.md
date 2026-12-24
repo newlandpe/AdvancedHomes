@@ -25,6 +25,8 @@ Home limit permissions are configured in `config.yml`. The default configuration
 
 ## Installation
 
+Install AdvancedHomes on your PocketMine-MP server by following these steps:
+
 1. Download `AdvancedHomes.phar` from the [Build workflow artifacts](https://github.com/newlandpe/AdvancedHomes/actions/workflows/build.yml) or the [Releases page](https://github.com/newlandpe/AdvancedHomes/releases).
 2. Place `AdvancedHomes.phar` in your PocketMine-MP server's `plugins/` directory.
 3. Start the server. The plugin creates its configuration and locale files in `plugin_data/AdvancedHomes/`.
