@@ -8,5 +8,6 @@ use pocketmine\player\Player;
 
 interface RankProvider {
 
-	public function getRankName(Player $player) : ?string;
+	/** @return list<string> Current rank first, followed by inherited ranks. */
+	public function getRankNames(Player $player) : array;
 }
