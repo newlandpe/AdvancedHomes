@@ -1,0 +1,70 @@
+<?php
+
+declare(strict_types=1);
+
+namespace ChernegaSergiy\AdvancedHomes;
+
+use poggit\libasynql\DataConnector;
+
+final class DatabaseManager {
+
+	private bool $initialized = false;
+
+	public function __construct(private DataConnector $database) {}
+
+	public function initialize(callable $onSuccess, callable $onError) : void {
+		$this->database->executeGeneric("init", [], function() use ($onSuccess) : void {
+			$this->initialized = true;
+			$onSuccess();
+		}, $onError);
+	}
+
+	public function isInitialized() : bool {
+		return $this->initialized;
+	}
+
+	/** @param callable(array<int, array{home_name: string, x: float, y: float, z: float, world: string}>): void $onSuccess */
+	public function getPlayerHomes(string $playerName, callable $onSuccess, callable $onError) : void {
+		$this->database->executeSelect("get_player_homes", [
+			"player_name" => strtolower($playerName),
+		], static function(array $rows) use ($onSuccess) : void {
+			$onSuccess($rows);
+		}, $onError);
+	}
+
+	public function createHome(
+		string $playerName,
+		string $homeName,
+		float $x,
+		float $y,
+		float $z,
+		string $worldName,
+		callable $onSuccess,
+		callable $onError
+	) : void {
+		$this->database->executeInsert("create_home", [
+			"player_name" => strtolower($playerName),
+			"home_name" => $homeName,
+			"x" => $x,
+			"y" => $y,
+			"z" => $z,
+			"world" => $worldName,
+		], static function(int $insertId, int $affectedRows) use ($onSuccess) : void {
+			$onSuccess($insertId, $affectedRows);
+		}, $onError);
+	}
+
+	public function deleteHome(string $playerName, string $homeName, callable $onSuccess, callable $onError) : void {
+		$this->database->executeChange("delete_home", [
+			"player_name" => strtolower($playerName),
+			"home_name" => $homeName,
+		], static function(int $affectedRows) use ($onSuccess) : void {
+			$onSuccess($affectedRows > 0);
+		}, $onError);
+	}
+
+	public function close() : void {
+		$this->initialized = false;
+		$this->database->close();
+	}
+}
