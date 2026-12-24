@@ -4,13 +4,22 @@ declare(strict_types=1);
 
 namespace ChernegaSergiy\AdvancedHomes;
 
-use Newlandpe\Language\LanguageLoader;
 use Newlandpe\Language\PluginTranslator;
 use pocketmine\plugin\PluginBase;
+use poggit\libasynql\DataConnector;
+use poggit\libasynql\libasynql;
+use poggit\libasynql\SqlError;
+use Throwable;
 
 final class Main extends PluginBase {
 
 	private PluginTranslator $translator;
+	private ?DataConnector $database = null;
+	private ?DatabaseManager $databaseManager = null;
+	private ?ConfigManager $configManager = null;
+	private ?HomeManager $homeManager = null;
+	private ?TeleportManager $teleportManager = null;
+	private ?FormManager $formManager = null;
 
 	protected function onEnable() : void {
 		$this->saveDefaultConfig();
@@ -23,10 +32,60 @@ final class Main extends PluginBase {
 			defaultLocale: (string) $this->getConfig()->get("language", "en_US")
 		);
 
-		$this->getLogger()->info($this->translator->translate("en_US", "messages.on_enable"));
+		$this->configManager = new ConfigManager($this, $this->translator);
+		try {
+			$this->database = libasynql::create($this, $this->getConfig()->get("database"), [
+				"sqlite" => "sqlite.sql",
+			]);
+		} catch (Throwable $error) {
+			$this->getLogger()->critical("Could not initialize the homes database: " . $error->getMessage());
+			$this->getServer()->getPluginManager()->disablePlugin($this);
+			return;
+		}
+
+		$this->databaseManager = new DatabaseManager($this->database);
+		$this->homeManager = new HomeManager($this->databaseManager, $this->configManager);
+		$this->teleportManager = new TeleportManager($this, $this->configManager);
+		$this->formManager = new FormManager($this->configManager, $this->homeManager, $this->teleportManager);
+
+		$this->databaseManager->initialize(
+			function() : void {
+				$this->getServer()->getPluginManager()->registerEvents($this->teleportManager, $this);
+				$this->getLogger()->info($this->translator->translate("en_US", "messages.on_enable"));
+			},
+			function(SqlError $error) : void {
+				$this->getLogger()->critical("Could not initialize the homes database: " . $error->getMessage());
+				$this->getServer()->getPluginManager()->disablePlugin($this);
+			}
+		);
+	}
+
+	protected function onDisable() : void {
+		$this->teleportManager?->cancelAll();
+		$this->databaseManager?->close();
 	}
 
 	public function getTranslator() : PluginTranslator {
 		return $this->translator;
+	}
+
+	public function getConfigManager() : ConfigManager {
+		return $this->configManager;
+	}
+
+	public function getDatabaseManager() : DatabaseManager {
+		return $this->databaseManager;
+	}
+
+	public function getHomeManager() : HomeManager {
+		return $this->homeManager;
+	}
+
+	public function getTeleportManager() : TeleportManager {
+		return $this->teleportManager;
+	}
+
+	public function getFormManager() : FormManager {
+		return $this->formManager;
 	}
 }
