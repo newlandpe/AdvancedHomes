@@ -9,12 +9,11 @@ database:
     file: homes.db
   worker-limit: 1
 
-permissions:
-  default_limit: 2
-  counts:
-    advancedhomes.count.3: 3
-    advancedhomes.count.5: 5
-    advancedhomes.count.10: 10
+home_limits:
+  default: 2
+  ranks:
+    RankSystem: {}
+    PurePerms: {}
 
 banned_worlds:
   - spawn

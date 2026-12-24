@@ -7,6 +7,8 @@ namespace Newlandpe\AdvancedHomes;
 use Newlandpe\AdvancedHomes\Command\DeleteHomeCommand;
 use Newlandpe\AdvancedHomes\Command\HomeCommand;
 use Newlandpe\AdvancedHomes\Command\SetHomeCommand;
+use Newlandpe\AdvancedHomes\RankProvider\PurePermsRankProvider;
+use Newlandpe\AdvancedHomes\RankProvider\RankSystemRankProvider;
 use Newlandpe\Language\PluginTranslator;
 use pocketmine\plugin\PluginBase;
 use poggit\libasynql\DataConnector;
@@ -35,7 +37,18 @@ final class Main extends PluginBase {
 			defaultLocale: (string) $this->getConfig()->get("language", "en_US")
 		);
 
-		$this->configManager = new ConfigManager($this, $this->translator);
+		$rankProviders = [];
+		$pluginManager = $this->getServer()->getPluginManager();
+		$rankSystem = $pluginManager->getPlugin("RankSystem");
+		if ($rankSystem !== null) {
+			$rankProviders[] = new RankSystemRankProvider($rankSystem);
+		}
+		$purePerms = $pluginManager->getPlugin("PurePerms");
+		if ($purePerms !== null) {
+			$rankProviders[] = new PurePermsRankProvider($purePerms);
+		}
+
+		$this->configManager = new ConfigManager($this, $this->translator, $rankProviders);
 		try {
 			$this->database = libasynql::create($this, $this->getConfig()->get("database"), [
 				"sqlite" => "sqlite.sql",
