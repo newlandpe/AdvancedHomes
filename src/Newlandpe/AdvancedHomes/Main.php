@@ -7,6 +7,8 @@ namespace Newlandpe\AdvancedHomes;
 use Newlandpe\AdvancedHomes\Command\DeleteHomeCommand;
 use Newlandpe\AdvancedHomes\Command\HomeCommand;
 use Newlandpe\AdvancedHomes\Command\SetHomeCommand;
+use Newlandpe\AdvancedHomes\RankProvider\PurePermsRankProvider;
+use Newlandpe\AdvancedHomes\RankProvider\RankSystemRankProvider;
 use Newlandpe\Language\PluginTranslator;
 use pocketmine\plugin\PluginBase;
 use poggit\libasynql\DataConnector;
@@ -36,14 +38,31 @@ final class Main extends PluginBase {
 		);
 
 		$pluginManager = $this->getServer()->getPluginManager();
-		$this->configManager = new ConfigManager(
-			$this,
-			$this->translator,
-			new RankAdapter(
-				$pluginManager->getPlugin("RankSystem"),
-				$pluginManager->getPlugin("PurePerms")
-			)
-		);
+		$adapterName = $this->getConfig()->getNested("home_limits.adapter", "RankSystem");
+		$rankProvider = null;
+		switch ($adapterName) {
+			case "RankSystem":
+				$rankSystem = $pluginManager->getPlugin("RankSystem");
+				if ($rankSystem !== null) {
+					$rankProvider = new RankSystemRankProvider($rankSystem);
+				} else {
+					$this->getLogger()->warning("The configured RankSystem adapter is unavailable.");
+				}
+				break;
+			case "PurePerms":
+				$purePerms = $pluginManager->getPlugin("PurePerms");
+				if ($purePerms !== null) {
+					$rankProvider = new PurePermsRankProvider($purePerms);
+				} else {
+					$this->getLogger()->warning("The configured PurePerms adapter is unavailable.");
+				}
+				break;
+			default:
+				$this->getLogger()->warning("Unknown home limit adapter: " . (is_string($adapterName) ? $adapterName : gettype($adapterName)));
+				break;
+		}
+
+		$this->configManager = new ConfigManager($this, $this->translator, $rankProvider);
 		try {
 			$this->database = libasynql::create($this, $this->getConfig()->get("database"), [
 				"sqlite" => "sqlite.sql",

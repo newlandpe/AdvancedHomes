@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Newlandpe\AdvancedHomes;
 
+use Newlandpe\AdvancedHomes\RankProvider\RankProvider;
 use Newlandpe\Language\PluginTranslator;
 use pocketmine\player\Player;
 use pocketmine\plugin\PluginBase;
@@ -16,7 +17,7 @@ final class ConfigManager {
 	public function __construct(
 		PluginBase $plugin,
 		private PluginTranslator $translator,
-		private RankAdapter $rankAdapter
+		private ?RankProvider $rankProvider
 	) {
 		$this->config = $plugin->getConfig();
 	}
@@ -39,10 +40,9 @@ final class ConfigManager {
 			return $maxHomes;
 		}
 
-		foreach ($this->rankAdapter->getRankNames($player) as $rankName) {
-			if (array_key_exists($rankName, $rankLimits)) {
-				$maxHomes = max($maxHomes, (int) $rankLimits[$rankName]);
-			}
+		$rankName = $this->rankProvider?->getRankName($player);
+		if ($rankName !== null && array_key_exists($rankName, $rankLimits)) {
+			$maxHomes = max($maxHomes, (int) $rankLimits[$rankName]);
 		}
 
 		return $maxHomes;
