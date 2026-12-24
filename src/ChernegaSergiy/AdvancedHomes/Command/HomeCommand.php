@@ -1,0 +1,41 @@
+<?php
+
+declare(strict_types=1);
+
+namespace ChernegaSergiy\AdvancedHomes\Command;
+
+use ChernegaSergiy\AdvancedHomes\Main;
+use pocketmine\command\Command;
+use pocketmine\command\CommandSender;
+use pocketmine\player\Player;
+use pocketmine\plugin\PluginOwned;
+
+final class HomeCommand extends Command implements PluginOwned {
+
+	public function __construct(private Main $plugin) {
+		parent::__construct("home", "Open the home teleport menu", "/home");
+		$this->setPermission("advancedhomes.home");
+	}
+
+	public function execute(CommandSender $sender, string $commandLabel, array $args) : bool {
+		if (!$sender instanceof Player) {
+			$sender->sendMessage($this->plugin->getTranslator()->translateFor($sender, "messages.command_only_for_players"));
+			return true;
+		}
+		if (!$this->plugin->getDatabaseManager()->isInitialized()) {
+			$sender->sendMessage($this->plugin->getConfigManager()->getMessage("database_error", $sender));
+			return true;
+		}
+		if ($this->plugin->getTeleportManager()->isTeleporting($sender->getName())) {
+			$sender->sendMessage($this->plugin->getConfigManager()->getMessage("teleport_in_progress", $sender));
+			return true;
+		}
+
+		$this->plugin->getFormManager()->showHomeMenu($sender);
+		return true;
+	}
+
+	public function getOwningPlugin() : Main {
+		return $this->plugin;
+	}
+}
