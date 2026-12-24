@@ -11,7 +11,7 @@ AdvancedHomes is a PocketMine-MP plugin that lets players create, manage, and te
 - **Permission-based limits:** Set a default home limit and grant higher limits through permissions.
 - **World restrictions:** Prevent home creation in configured worlds.
 - **Teleport countdown:** Show a boss bar while a player waits to teleport; cancel the countdown when they disconnect.
-- **Localization:** Includes English, Russian, and Ukrainian translations and selects a language using the player's client locale, with a configurable fallback.
+- **Localization:** Includes English and Ukrainian translations and selects a language using the player's client locale, with a configurable fallback.
 
 ## Commands & Permissions
 
