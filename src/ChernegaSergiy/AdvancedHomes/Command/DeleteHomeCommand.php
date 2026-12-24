@@ -14,7 +14,7 @@ final class DeleteHomeCommand extends Command implements PluginOwned {
 
 	public function __construct(private Main $plugin) {
 		parent::__construct("delhome", "Open the home deletion menu", "/delhome");
-		$this->setPermission("advancedhomes.delhome");
+		$this->setPermission("advancedhomes.command.delhome");
 	}
 
 	public function execute(CommandSender $sender, string $commandLabel, array $args) : bool {

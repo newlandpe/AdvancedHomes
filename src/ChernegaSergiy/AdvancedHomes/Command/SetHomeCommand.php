@@ -14,7 +14,7 @@ final class SetHomeCommand extends Command implements PluginOwned {
 
 	public function __construct(private Main $plugin) {
 		parent::__construct("sethome", "Create a home at your current location", "/sethome");
-		$this->setPermission("advancedhomes.sethome");
+		$this->setPermission("advancedhomes.command.sethome");
 	}
 
 	public function execute(CommandSender $sender, string $commandLabel, array $args) : bool {

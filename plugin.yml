@@ -5,12 +5,12 @@ api: 5.0.0
 author: ChernegaSergiy
 
 permissions:
-  advancedhomes.home:
+  advancedhomes.command.home:
     description: Allows a player to open the home teleport menu
     default: true
-  advancedhomes.sethome:
+  advancedhomes.command.sethome:
     description: Allows a player to create a home at their current location
     default: true
-  advancedhomes.delhome:
+  advancedhomes.command.delhome:
     description: Allows a player to open the home deletion menu
     default: true

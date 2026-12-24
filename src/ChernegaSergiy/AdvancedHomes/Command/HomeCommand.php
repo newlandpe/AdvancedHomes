@@ -14,7 +14,7 @@ final class HomeCommand extends Command implements PluginOwned {
 
 	public function __construct(private Main $plugin) {
 		parent::__construct("home", "Open the home teleport menu", "/home");
-		$this->setPermission("advancedhomes.home");
+		$this->setPermission("advancedhomes.command.home");
 	}
 
 	public function execute(CommandSender $sender, string $commandLabel, array $args) : bool {
