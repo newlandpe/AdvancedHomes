@@ -1,0 +1,16 @@
+# Fallback locale used when a player's client locale is unavailable.
+language: en_US
+
+permissions:
+  default_limit: 2
+  counts:
+    advancedhomes.count.3: 3
+    advancedhomes.count.5: 5
+    advancedhomes.count.10: 10
+
+banned_worlds:
+  - spawn
+  - lobby
+
+teleport:
+  countdown_seconds: 6
