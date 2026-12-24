@@ -40,9 +40,15 @@ final class ConfigManager {
 			return $maxHomes;
 		}
 
-		$rankName = $this->rankProvider?->getRankName($player);
-		if ($rankName !== null && array_key_exists($rankName, $rankLimits)) {
-			$maxHomes = max($maxHomes, (int) $rankLimits[$rankName]);
+		$rankNames = $this->rankProvider?->getRankNames($player) ?? [];
+		if (!(bool) ($homeLimits["inherit"] ?? false)) {
+			$rankNames = array_slice($rankNames, 0, 1);
+		}
+
+		foreach ($rankNames as $rankName) {
+			if (array_key_exists($rankName, $rankLimits)) {
+				$maxHomes = max($maxHomes, (int) $rankLimits[$rankName]);
+			}
 		}
 
 		return $maxHomes;
