@@ -78,7 +78,7 @@ final class TeleportManager implements Listener {
 				"seconds" => (string) $secondsLeft,
 			]));
 			$bar->setProgress($secondsLeft / max(1, $this->config->getTeleportCountdownSeconds()));
-		}));
+		}), 20);
 
 		$this->teleports[$key] = ["handler" => $handler, "bar" => $bar];
 	}
