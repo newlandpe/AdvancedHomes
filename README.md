@@ -8,7 +8,7 @@ AdvancedHomes is a PocketMine-MP plugin that lets players create, manage, and te
 
 - **Home management:** Create homes at your current location, browse saved homes, and delete homes through in-game forms.
 - **Persistent storage:** Stores home positions in SQLite.
-- **Permission-based limits:** Set a default home limit and grant higher limits through permissions.
+- **Rank-based limits:** Set a default home limit and configure higher limits for RankSystem or PurePerms ranks.
 - **World restrictions:** Prevent home creation in configured worlds.
 - **Teleport countdown:** Show a boss bar while a player waits to teleport; cancel the countdown when they disconnect.
 - **Localization:** Includes English and Ukrainian translations and selects a language using the player's client locale, with a configurable fallback.
@@ -21,7 +21,7 @@ AdvancedHomes is a PocketMine-MP plugin that lets players create, manage, and te
 | `/sethome` | `advancedhomes.command.sethome` | `true` | Open the form to create a home at your current location. |
 | `/delhome` | `advancedhomes.command.delhome` | `true` | Open the home deletion form. |
 
-Home limit permissions are configured in `config.yml`. The default configuration includes `advancedhomes.count.3`, `advancedhomes.count.5`, and `advancedhomes.count.10`.
+Home limits are configured by rank name in `config.yml`. RankSystem and PurePerms are optional integrations; configure only the providers installed on your server. If both are installed, the highest matching configured rank limit is used.
 
 ## Installation
 
@@ -47,12 +47,13 @@ database:
     file: homes.db
   worker-limit: 1
 
-permissions:
-  default_limit: 2
-  counts:
-    advancedhomes.count.3: 3
-    advancedhomes.count.5: 5
-    advancedhomes.count.10: 10
+home_limits:
+  default: 2
+  ranks:
+    RankSystem:
+      VIP: 5
+    PurePerms:
+      vip: 5
 
 banned_worlds:
   - spawn
@@ -62,7 +63,7 @@ teleport:
   countdown_seconds: 6
 ```
 
-Home data is stored in `plugin_data/AdvancedHomes/homes.db`. The database type is SQLite.
+Home data is stored in `plugin_data/AdvancedHomes/homes.db`. The database type is SQLite. Rank names under `home_limits.ranks` must match the names used by the selected rank plugin.
 
 ## Contributing
 
