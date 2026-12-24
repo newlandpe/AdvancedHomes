@@ -52,6 +52,7 @@ database:
 home_limits:
   default: 2
   adapter: RankSystem # RankSystem or PurePerms
+  inherit: false # Whether configured limits also apply through inherited ranks.
   ranks:
     VIP: 5
 
@@ -64,6 +65,8 @@ teleport:
 ```
 
 Home data is stored in `plugin_data/AdvancedHomes/homes.db`. The database type is SQLite. Set `home_limits.adapter` to the installed rank plugin you want to use. Rank names under `home_limits.ranks` must match that plugin.
+
+When `home_limits.inherit` is enabled, a player's limit also considers configured limits from inherited ranks. This currently applies to PurePerms group inheritance; RankSystem uses the player's highest rank only.
 
 ## Contributing
 
