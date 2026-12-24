@@ -10,4 +10,6 @@ projects:
         version: ^4.0
       - src: newlandpe/libBossBar/libBossBar
         version: ^0.1
+      - src: newlandpe/libLanguage/libLanguage
+        version: ^0.2
 ...
