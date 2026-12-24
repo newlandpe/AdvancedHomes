@@ -12,6 +12,7 @@ database:
 home_limits:
   default: 2
   adapter: RankSystem # RankSystem or PurePerms; only the selected adapter is used.
+  inherit: false # Whether configured limits also apply through inherited ranks.
   ranks: {}
 
 banned_worlds:
