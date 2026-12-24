@@ -1,0 +1,70 @@
+# AdvancedHomes
+
+AdvancedHomes is a PocketMine-MP plugin that lets players create, manage, and teleport to named homes through forms.
+
+## Features
+
+- **Home management:** Create homes at your current location, browse saved homes, and delete homes through in-game forms.
+- **Persistent storage:** Stores home positions in SQLite.
+- **Permission-based limits:** Set a default home limit and grant higher limits through permissions.
+- **World restrictions:** Prevent home creation in configured worlds.
+- **Teleport countdown:** Show a boss bar while a player waits to teleport; cancel the countdown when they disconnect.
+- **Localization:** Includes English and Russian translations and selects a language using the player's client locale, with a configurable fallback.
+
+## Commands & Permissions
+
+| Command | Permission | Default | Description |
+| --- | --- | --- | --- |
+| `/home` | `advancedhomes.home` | `true` | Open the home selection form. |
+| `/sethome` | `advancedhomes.sethome` | `true` | Open the form to create a home at your current location. |
+| `/delhome` | `advancedhomes.delhome` | `true` | Open the home deletion form. |
+
+Home limit permissions are configured in `config.yml`. The default configuration includes `advancedhomes.count.3`, `advancedhomes.count.5`, and `advancedhomes.count.10`.
+
+## Installation
+
+1. Build the plugin with Poggit CI using the repository's `.poggit.yml` configuration.
+2. Place `AdvancedHomes.phar` in your PocketMine-MP server's `plugins/` directory.
+3. Start the server. The plugin creates its configuration and locale files in `plugin_data/AdvancedHomes/`.
+
+The required virions (`libasynql`, `libBossBar`, `libLanguage`, and `libFormAPI`) are declared in `.poggit.yml` and included in the built PHAR.
+
+## Configuration
+
+`plugin_data/AdvancedHomes/config.yml`:
+
+```yaml
+# Fallback locale used when a player's client locale is unavailable.
+language: en_US
+
+database:
+  type: sqlite
+  sqlite:
+    file: homes.db
+  worker-limit: 1
+
+permissions:
+  default_limit: 2
+  counts:
+    advancedhomes.count.3: 3
+    advancedhomes.count.5: 5
+    advancedhomes.count.10: 10
+
+banned_worlds:
+  - spawn
+  - lobby
+
+teleport:
+  countdown_seconds: 6
+```
+
+Home data is stored in `plugin_data/AdvancedHomes/homes.db`. The database type is SQLite.
+
+## Contributing
+
+Contributions are welcome and appreciated! Here's how you can contribute:
+
+1. Fork the project.
+2. Create a feature branch (`git checkout -b feature/my-change`).
+3. Commit your changes.
+4. Push the branch and open a pull request.
