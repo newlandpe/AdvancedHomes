@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace ChernegaSergiy\AdvancedHomes;
 
 use Newlandpe\Language\PluginTranslator;
+use pocketmine\command\Command;
+use pocketmine\command\CommandSender;
+use pocketmine\player\Player;
 use pocketmine\plugin\PluginBase;
 use poggit\libasynql\DataConnector;
 use poggit\libasynql\libasynql;
@@ -63,6 +66,35 @@ final class Main extends PluginBase {
 	protected function onDisable() : void {
 		$this->teleportManager?->cancelAll();
 		$this->databaseManager?->close();
+	}
+
+	public function onCommand(CommandSender $sender, Command $command, string $label, array $args) : bool {
+		if ($this->configManager === null || $this->databaseManager === null || !$this->databaseManager->isInitialized()) {
+			$sender->sendMessage($this->translator->translateFor($sender, "messages.database_error"));
+			return true;
+		}
+		if (!$sender instanceof Player) {
+			$sender->sendMessage($this->translator->translateFor($sender, "messages.command_only_for_players"));
+			return true;
+		}
+
+		switch (strtolower($command->getName())) {
+			case "home":
+				if ($this->teleportManager?->isTeleporting($sender->getName())) {
+					$sender->sendMessage($this->configManager->getMessage("teleport_in_progress", $sender));
+					return true;
+				}
+				$this->formManager?->showHomeMenu($sender);
+				return true;
+			case "sethome":
+				$this->formManager?->showSetHomeMenu($sender);
+				return true;
+			case "delhome":
+				$this->formManager?->showDeleteHomeMenu($sender);
+				return true;
+		}
+
+		return false;
 	}
 
 	public function getTranslator() : PluginTranslator {
