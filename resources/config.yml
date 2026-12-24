@@ -1,6 +1,12 @@
 # Fallback locale used when a player's client locale is unavailable.
 language: en_US
 
+database:
+  type: sqlite
+  sqlite:
+    file: homes.db
+  worker-limit: 1
+
 permissions:
   default_limit: 2
   counts:
