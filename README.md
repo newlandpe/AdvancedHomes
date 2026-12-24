@@ -22,6 +22,7 @@ AdvancedHomes is a PocketMine-MP plugin that lets players create, manage, and te
 | `/delhome` | `advancedhomes.command.delhome` | `true` | Open the home deletion form. |
 
 Home limits are configured by rank name in `config.yml`. RankSystem and PurePerms are optional integrations; configure only the providers installed on your server. If both are installed, the highest matching configured rank limit is used.
+When upgrading an existing installation, add the `home_limits` section shown below; the previous `permissions.default_limit` remains a fallback until then, while old permission-based count entries are no longer used.
 
 ## Installation
 

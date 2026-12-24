@@ -28,9 +28,11 @@ final class ConfigManager {
 	}
 
 	public function getMaxHomes(Player $player) : int {
-		$homeLimits = $this->config->get("home_limits", []);
+		$homeLimits = $this->config->get("home_limits");
 		if (!is_array($homeLimits)) {
-			return 2;
+			$legacyPermissions = $this->config->get("permissions", []);
+			$defaultLimit = is_array($legacyPermissions) ? ($legacyPermissions["default_limit"] ?? 2) : 2;
+			return max(0, (int) $defaultLimit);
 		}
 
 		$maxHomes = max(0, (int) ($homeLimits["default"] ?? 2));
