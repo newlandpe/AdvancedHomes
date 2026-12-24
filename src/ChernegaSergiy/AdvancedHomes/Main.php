@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace ChernegaSergiy\AdvancedHomes;
 
+use ChernegaSergiy\AdvancedHomes\Command\DeleteHomeCommand;
+use ChernegaSergiy\AdvancedHomes\Command\HomeCommand;
+use ChernegaSergiy\AdvancedHomes\Command\SetHomeCommand;
 use Newlandpe\Language\PluginTranslator;
-use pocketmine\command\Command;
-use pocketmine\command\CommandSender;
-use pocketmine\player\Player;
 use pocketmine\plugin\PluginBase;
 use poggit\libasynql\DataConnector;
 use poggit\libasynql\libasynql;
@@ -50,6 +50,11 @@ final class Main extends PluginBase {
 		$this->homeManager = new HomeManager($this->databaseManager, $this->configManager);
 		$this->teleportManager = new TeleportManager($this, $this->configManager);
 		$this->formManager = new FormManager($this->configManager, $this->homeManager, $this->teleportManager);
+		$this->getServer()->getCommandMap()->registerAll($this->getName(), [
+			new HomeCommand($this),
+			new SetHomeCommand($this),
+			new DeleteHomeCommand($this),
+		]);
 
 		$this->databaseManager->initialize(
 			function() : void {
@@ -66,35 +71,6 @@ final class Main extends PluginBase {
 	protected function onDisable() : void {
 		$this->teleportManager?->cancelAll();
 		$this->databaseManager?->close();
-	}
-
-	public function onCommand(CommandSender $sender, Command $command, string $label, array $args) : bool {
-		if ($this->configManager === null || $this->databaseManager === null || !$this->databaseManager->isInitialized()) {
-			$sender->sendMessage($this->translator->translateFor($sender, "messages.database_error"));
-			return true;
-		}
-		if (!$sender instanceof Player) {
-			$sender->sendMessage($this->translator->translateFor($sender, "messages.command_only_for_players"));
-			return true;
-		}
-
-		switch (strtolower($command->getName())) {
-			case "home":
-				if ($this->teleportManager?->isTeleporting($sender->getName())) {
-					$sender->sendMessage($this->configManager->getMessage("teleport_in_progress", $sender));
-					return true;
-				}
-				$this->formManager?->showHomeMenu($sender);
-				return true;
-			case "sethome":
-				$this->formManager?->showSetHomeMenu($sender);
-				return true;
-			case "delhome":
-				$this->formManager?->showDeleteHomeMenu($sender);
-				return true;
-		}
-
-		return false;
 	}
 
 	public function getTranslator() : PluginTranslator {
