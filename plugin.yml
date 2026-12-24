@@ -3,3 +3,28 @@ main: ChernegaSergiy\AdvancedHomes\Main
 version: 1.0.0
 api: 5.0.0
 author: ChernegaSergiy
+
+commands:
+  home:
+    description: Open the home teleport menu
+    usage: /home
+    permission: advancedhomes.home
+  sethome:
+    description: Create a home at your current location
+    usage: /sethome
+    permission: advancedhomes.sethome
+  delhome:
+    description: Open the home deletion menu
+    usage: /delhome
+    permission: advancedhomes.delhome
+
+permissions:
+  advancedhomes.home:
+    description: Allows using /home
+    default: true
+  advancedhomes.sethome:
+    description: Allows using /sethome
+    default: true
+  advancedhomes.delhome:
+    description: Allows using /delhome
+    default: true
