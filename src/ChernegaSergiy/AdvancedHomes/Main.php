@@ -28,6 +28,7 @@ final class Main extends PluginBase {
 		$this->saveDefaultConfig();
 		$this->saveResource("locales/en_US.yml");
 		$this->saveResource("locales/ru_RU.yml");
+		$this->saveResource("locales/uk_UA.yml");
 
 		$this->translator = PluginTranslator::fromDirectory(
 			$this,
