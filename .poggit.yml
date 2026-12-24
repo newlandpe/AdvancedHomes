@@ -9,7 +9,7 @@ projects:
       - src: poggit/libasynql/libasynql
         version: ^4.0
       - src: newlandpe/libBossBar/libBossBar
-        version: ^0.1
+        version: ^0.1.2
       - src: newlandpe/libLanguage/libLanguage
         version: ^0.3.0
       - src: jojoe77777/FormAPI/libFormAPI
