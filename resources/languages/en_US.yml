@@ -16,6 +16,7 @@ messages:
   world_not_found: "World %world% could not be found or loaded."
   teleport_in_progress: "You are already teleporting. Please wait."
   teleport_countdown: "Teleporting to %home_name% in %seconds% seconds..."
+
 menus:
   home_title: "Your Homes"
   home_content: "Choose a home to teleport to:"
