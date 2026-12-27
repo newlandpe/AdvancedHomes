@@ -26,6 +26,10 @@ final class ConfigManager {
 		return $this->translator->translateFor($player, "messages." . $key, $args);
 	}
 
+	public function getMenuText(string $key, ?Player $player = null) : string {
+		return $this->translator->translateFor($player, "menus." . $key);
+	}
+
 	public function getMaxHomes(Player $player) : int {
 		$homeLimits = $this->config->get("home_limits");
 		if (!is_array($homeLimits)) {

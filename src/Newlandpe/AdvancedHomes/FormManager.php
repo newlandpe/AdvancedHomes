@@ -38,8 +38,8 @@ final class FormManager {
 					$home["world"]
 				);
 			});
-			$form->setTitle($this->config->getMessage("menus.home_title", $player));
-			$form->setContent($this->config->getMessage("menus.home_content", $player));
+			$form->setTitle($this->config->getMenuText("home_title", $player));
+			$form->setContent($this->config->getMenuText("home_content", $player));
 			foreach ($homes as $home) {
 				$form->addButton($home["home_name"]);
 			}
@@ -54,10 +54,10 @@ final class FormManager {
 			}
 			$this->homes->createHome($player, trim((string) ($data["home_name"] ?? "")));
 		});
-		$form->setTitle($this->config->getMessage("menus.set_title", $player));
+		$form->setTitle($this->config->getMenuText("set_title", $player));
 		$form->addInput(
-			$this->config->getMessage("menus.set_input_text", $player),
-			$this->config->getMessage("menus.set_input_hint", $player),
+			$this->config->getMenuText("set_input_text", $player),
+			$this->config->getMenuText("set_input_hint", $player),
 			"",
 			"home_name"
 		);
@@ -76,8 +76,8 @@ final class FormManager {
 					$this->homes->deleteHome($player, $homes[$choice]["home_name"]);
 				}
 			});
-			$form->setTitle($this->config->getMessage("menus.del_title", $player));
-			$form->setContent($this->config->getMessage("menus.del_content", $player));
+			$form->setTitle($this->config->getMenuText("del_title", $player));
+			$form->setContent($this->config->getMenuText("del_content", $player));
 			foreach ($homes as $home) {
 				$form->addButton($home["home_name"]);
 			}
