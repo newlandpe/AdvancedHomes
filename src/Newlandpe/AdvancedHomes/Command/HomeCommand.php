@@ -13,7 +13,8 @@ use pocketmine\plugin\PluginOwned;
 final class HomeCommand extends Command implements PluginOwned {
 
 	public function __construct(private Main $plugin) {
-		parent::__construct("home", "Open the home teleport menu", "/home");
+		$translator = $plugin->getTranslator();
+		parent::__construct("home", $translator->translate($translator->getDefaultLocale(), "messages.home_command_description"), "/home [name]");
 		$this->setPermission("advancedhomes.command.home");
 	}
 
@@ -28,6 +29,27 @@ final class HomeCommand extends Command implements PluginOwned {
 		}
 		if ($this->plugin->getTeleportManager()->isTeleporting($sender->getName())) {
 			$sender->sendMessage($this->plugin->getConfigManager()->getMessage("teleport_in_progress", $sender));
+			return true;
+		}
+
+		if ($args !== []) {
+			$this->plugin->getHomeManager()->findHome($sender, implode(" ", $args), function(array $home) use ($sender) : void {
+				if (!$sender->isOnline()) {
+					return;
+				}
+				if ($this->plugin->getTeleportManager()->isTeleporting($sender->getName())) {
+					$sender->sendMessage($this->plugin->getConfigManager()->getMessage("teleport_in_progress", $sender));
+					return;
+				}
+				$this->plugin->getTeleportManager()->startTeleportCountdown(
+					$sender,
+					$home["home_name"],
+					(float) $home["x"],
+					(float) $home["y"],
+					(float) $home["z"],
+					$home["world"]
+				);
+			});
 			return true;
 		}
 

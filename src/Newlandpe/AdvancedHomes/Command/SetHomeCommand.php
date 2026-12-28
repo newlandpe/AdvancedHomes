@@ -13,7 +13,8 @@ use pocketmine\plugin\PluginOwned;
 final class SetHomeCommand extends Command implements PluginOwned {
 
 	public function __construct(private Main $plugin) {
-		parent::__construct("sethome", "Create a home at your current location", "/sethome");
+		$translator = $plugin->getTranslator();
+		parent::__construct("sethome", $translator->translate($translator->getDefaultLocale(), "messages.sethome_command_description"), "/sethome [name]");
 		$this->setPermission("advancedhomes.command.sethome");
 	}
 
@@ -24,6 +25,11 @@ final class SetHomeCommand extends Command implements PluginOwned {
 		}
 		if (!$this->plugin->getDatabaseManager()->isInitialized()) {
 			$sender->sendMessage($this->plugin->getConfigManager()->getMessage("database_error", $sender));
+			return true;
+		}
+
+		if ($args !== []) {
+			$this->plugin->getHomeManager()->createHome($sender, implode(" ", $args));
 			return true;
 		}
 

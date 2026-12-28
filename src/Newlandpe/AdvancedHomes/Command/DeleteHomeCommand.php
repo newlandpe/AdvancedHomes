@@ -13,7 +13,8 @@ use pocketmine\plugin\PluginOwned;
 final class DeleteHomeCommand extends Command implements PluginOwned {
 
 	public function __construct(private Main $plugin) {
-		parent::__construct("delhome", "Open the home deletion menu", "/delhome");
+		$translator = $plugin->getTranslator();
+		parent::__construct("delhome", $translator->translate($translator->getDefaultLocale(), "messages.delhome_command_description"), "/delhome [name]");
 		$this->setPermission("advancedhomes.command.delhome");
 	}
 
@@ -24,6 +25,11 @@ final class DeleteHomeCommand extends Command implements PluginOwned {
 		}
 		if (!$this->plugin->getDatabaseManager()->isInitialized()) {
 			$sender->sendMessage($this->plugin->getConfigManager()->getMessage("database_error", $sender));
+			return true;
+		}
+
+		if ($args !== []) {
+			$this->plugin->getHomeManager()->deleteHome($sender, implode(" ", $args));
 			return true;
 		}
 

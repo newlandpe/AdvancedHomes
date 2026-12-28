@@ -13,6 +13,7 @@ final class HomeManager {
 		private ConfigManager $config
 	) {}
 
+	/** @param callable(array<int, array{home_name: string, x: float, y: float, z: float, world: string}>): void $onSuccess */
 	public function getPlayerHomes(Player $player, callable $onSuccess, ?callable $onError = null) : void {
 		$this->database->getPlayerHomes(
 			$player->getName(),
@@ -23,6 +24,29 @@ final class HomeManager {
 		);
 	}
 
+	/** @param callable(array{home_name: string, x: float, y: float, z: float, world: string}): void $onFound */
+	public function findHome(Player $player, string $homeName, callable $onFound) : void {
+		$homeName = trim($homeName);
+		if ($homeName === "") {
+			$player->sendMessage($this->config->getMessage("empty_name", $player));
+			return;
+		}
+
+		$target = mb_strtolower($homeName);
+		$this->getPlayerHomes($player, function(array $homes) use ($player, $homeName, $target, $onFound) : void {
+			if (!$player->isOnline()) {
+				return;
+			}
+			foreach ($homes as $home) {
+				if (mb_strtolower($home["home_name"]) === $target) {
+					$onFound($home);
+					return;
+				}
+			}
+			$player->sendMessage($this->config->getMessage("home_not_found", $player, ["home_name" => $homeName]));
+		});
+	}
+
 	public function createHome(Player $player, string $homeName) : void {
 		$homeName = trim($homeName);
 		if ($homeName === "") {
@@ -31,6 +55,9 @@ final class HomeManager {
 		}
 
 		$this->getPlayerHomes($player, function(array $homes) use ($player, $homeName) : void {
+			if (!$player->isOnline()) {
+				return;
+			}
 			if (count($homes) >= $this->config->getMaxHomes($player)) {
 				$player->sendMessage($this->config->getMessage("limit_reached", $player));
 				return;
@@ -43,8 +70,9 @@ final class HomeManager {
 				return;
 			}
 
+			$target = mb_strtolower($homeName);
 			foreach ($homes as $home) {
-				if (strcasecmp($home["home_name"], $homeName) === 0) {
+				if (mb_strtolower($home["home_name"]) === $target) {
 					$player->sendMessage($this->config->getMessage("home_exists", $player, ["home_name" => $homeName]));
 					return;
 				}
@@ -69,16 +97,19 @@ final class HomeManager {
 	}
 
 	public function deleteHome(Player $player, string $homeName) : void {
-		$this->database->deleteHome(
-			$player->getName(),
-			$homeName,
-			function(bool $deleted) use ($player, $homeName) : void {
-				$key = $deleted ? "home_deleted" : "home_not_found";
-				$player->sendMessage($this->config->getMessage($key, $player, ["home_name" => $homeName]));
-			},
-			function() use ($player) : void {
-				$player->sendMessage($this->config->getMessage("homes_load_error", $player));
-			}
-		);
+		$this->findHome($player, $homeName, function(array $home) use ($player) : void {
+			$storedName = $home["home_name"];
+			$this->database->deleteHome(
+				$player->getName(),
+				$storedName,
+				function(bool $deleted) use ($player, $storedName) : void {
+					$key = $deleted ? "home_deleted" : "home_not_found";
+					$player->sendMessage($this->config->getMessage($key, $player, ["home_name" => $storedName]));
+				},
+				function() use ($player) : void {
+					$player->sendMessage($this->config->getMessage("homes_load_error", $player));
+				}
+			);
+		});
 	}
 }
