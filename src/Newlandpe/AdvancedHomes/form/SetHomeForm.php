@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Newlandpe\AdvancedHomes\Form;
+namespace Newlandpe\AdvancedHomes\form;
 
 use Closure;
 use jojoe77777\FormAPI\CustomForm;
-use Newlandpe\AdvancedHomes\Manager\ConfigManager;
+use Newlandpe\AdvancedHomes\manager\ConfigManager;
 use pocketmine\player\Player;
 
 final class SetHomeForm extends CustomForm {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Newlandpe\AdvancedHomes\Manager;
+namespace Newlandpe\AdvancedHomes\manager;
 
 use Closure;
 use pocketmine\player\Player;

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Newlandpe\AdvancedHomes\Manager;
+namespace Newlandpe\AdvancedHomes\manager;
 
-use Newlandpe\AdvancedHomes\RankProvider\RankProvider;
+use Newlandpe\AdvancedHomes\rank\RankProvider;
 use Newlandpe\Language\PluginTranslator;
 use pocketmine\player\Player;
 use pocketmine\plugin\PluginBase;

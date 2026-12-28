@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Newlandpe\AdvancedHomes\Command;
+namespace Newlandpe\AdvancedHomes\command;
 
-use Newlandpe\AdvancedHomes\Form\OverwriteConfirmForm;
-use Newlandpe\AdvancedHomes\Form\SetHomeForm;
+use Newlandpe\AdvancedHomes\form\OverwriteConfirmForm;
+use Newlandpe\AdvancedHomes\form\SetHomeForm;
 use Newlandpe\AdvancedHomes\Main;
 use pocketmine\command\Command;
 use pocketmine\command\CommandSender;

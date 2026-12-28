@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Newlandpe\AdvancedHomes\Manager;
+namespace Newlandpe\AdvancedHomes\manager;
 
 use Newlandpe\AdvancedHomes\Main;
 use Newlandpe\BossBar\BossBar;

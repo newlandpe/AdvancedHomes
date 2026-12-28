@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Newlandpe\AdvancedHomes\RankProvider;
+namespace Newlandpe\AdvancedHomes\rank;
 
 use pocketmine\player\Player;
 

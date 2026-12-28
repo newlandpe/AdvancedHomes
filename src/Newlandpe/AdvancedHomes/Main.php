@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace Newlandpe\AdvancedHomes;
 
-use Newlandpe\AdvancedHomes\Command\DeleteHomeCommand;
-use Newlandpe\AdvancedHomes\Command\HomeCommand;
-use Newlandpe\AdvancedHomes\Command\SetHomeCommand;
-use Newlandpe\AdvancedHomes\Manager\ConfigManager;
-use Newlandpe\AdvancedHomes\Manager\DatabaseManager;
-use Newlandpe\AdvancedHomes\Manager\HomeManager;
-use Newlandpe\AdvancedHomes\Manager\TeleportManager;
-use Newlandpe\AdvancedHomes\RankProvider\PurePermsRankProvider;
-use Newlandpe\AdvancedHomes\RankProvider\RankSystemRankProvider;
+use Newlandpe\AdvancedHomes\command\DeleteHomeCommand;
+use Newlandpe\AdvancedHomes\command\HomeCommand;
+use Newlandpe\AdvancedHomes\command\SetHomeCommand;
+use Newlandpe\AdvancedHomes\manager\ConfigManager;
+use Newlandpe\AdvancedHomes\manager\DatabaseManager;
+use Newlandpe\AdvancedHomes\manager\HomeManager;
+use Newlandpe\AdvancedHomes\manager\TeleportManager;
+use Newlandpe\AdvancedHomes\rank\PurePermsRankProvider;
+use Newlandpe\AdvancedHomes\rank\RankSystemRankProvider;
 use Newlandpe\Language\PluginTranslator;
 use pocketmine\plugin\PluginBase;
 use poggit\libasynql\DataConnector;
