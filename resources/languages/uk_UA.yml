@@ -3,7 +3,7 @@ messages:
   database_error: "База домівок недоступна. Зверніться до адміністратора."
   homes_load_error: "Не вдалося завантажити ваші домівки. Спробуйте пізніше."
   no_homes: "У вас ще немає домівок. Створіть її командою /sethome."
-  home_created: "Домівку %home_name% створено. Телепортуйтеся до неї командою /home."
+  home_created: "Домівку %home_name% створено. Телепортуйтеся до неї командою /home %home_name%."
   home_deleted: "Домівку %home_name% видалено."
   teleport_success: "Ви телепортувалися до домівки %home_name%."
   limit_reached: "Ви досягли ліміту домівок."
@@ -15,6 +15,9 @@ messages:
   world_not_found: "Світ %world% не знайдено або не вдалося завантажити."
   teleport_in_progress: "Ви вже телепортуєтеся. Зачекайте."
   teleport_countdown: "Телепортація до %home_name% через %seconds% с..."
+  home_command_description: "Телепортуватися до домівки або відкрити меню домівок"
+  sethome_command_description: "Створити домівку на поточній позиції"
+  delhome_command_description: "Видалити домівку або відкрити меню видалення"
 
 forms:
   home_title: "Ваші домівки"

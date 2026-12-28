@@ -3,7 +3,7 @@ messages:
   database_error: "The homes database is unavailable. Please contact an administrator."
   homes_load_error: "Could not load your homes. Please try again later."
   no_homes: "You have no homes yet. Use /sethome to create one."
-  home_created: "Home %home_name% was created. Use /home to teleport to it."
+  home_created: "Home %home_name% was created. Use /home %home_name% to teleport to it."
   home_deleted: "Home %home_name% was deleted."
   teleport_success: "You teleported to %home_name%."
   limit_reached: "You have reached your home limit."
@@ -15,6 +15,9 @@ messages:
   world_not_found: "World %world% could not be found or loaded."
   teleport_in_progress: "You are already teleporting. Please wait."
   teleport_countdown: "Teleporting to %home_name% in %seconds% seconds..."
+  home_command_description: "Teleport to a home or open the home menu"
+  sethome_command_description: "Create a home at your current location"
+  delhome_command_description: "Delete a home or open the home deletion menu"
 
 forms:
   home_title: "Your Homes"
