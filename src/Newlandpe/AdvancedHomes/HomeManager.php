@@ -87,7 +87,7 @@ final class HomeManager {
 			return;
 		}
 
-		$this->getPlayerHomes($player, function(array $homes) use ($player, $homeName) : void {
+		$this->getPlayerHomes($player, function(array $homes) use ($player, $homeName, $onOverwriteConfirm) : void {
 			if (!$player->isOnline()) {
 				return;
 			}
