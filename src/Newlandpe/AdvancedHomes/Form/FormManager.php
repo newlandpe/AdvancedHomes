@@ -6,15 +6,13 @@ namespace Newlandpe\AdvancedHomes\Form;
 
 use Newlandpe\AdvancedHomes\ConfigManager;
 use Newlandpe\AdvancedHomes\HomeManager;
-use Newlandpe\AdvancedHomes\TeleportManager;
 use pocketmine\player\Player;
 
 final class FormManager {
 
 	public function __construct(
 		private ConfigManager $config,
-		private HomeManager $homes,
-		private TeleportManager $teleports
+		private HomeManager $homes
 	) {}
 
 	public function showHomeMenu(Player $player) : void {
@@ -28,49 +26,15 @@ final class FormManager {
 			}
 
 			$player->sendForm(new HomeListForm($player, $homes, $this->config, function(Player $player, array $home) : void {
-				$this->teleports->startTeleportCountdown(
-					$player,
-					$home["home_name"],
-					(float) $home["x"],
-					(float) $home["y"],
-					(float) $home["z"],
-					$home["world"]
-				);
+				$this->homes->teleportToHomeData($player, $home);
 			}));
 		});
 	}
 
 	public function showSetHomeMenu(Player $player) : void {
 		$player->sendForm(new SetHomeForm($player, $this->config, function(Player $player, string $homeName) : void {
-			if ($homeName === "") {
-				$player->sendMessage($this->config->getMessage("empty_name", $player));
-				return;
-			}
-
-			$this->homes->getPlayerHomes($player, function(array $homes) use ($player, $homeName) : void {
-				if (!$player->isOnline()) {
-					return;
-				}
-				$target = mb_strtolower($homeName);
-				foreach ($homes as $home) {
-					if (mb_strtolower($home["home_name"]) === $target) {
-						if (!$this->config->isOverwriteAllowed()) {
-							$player->sendMessage($this->config->getMessage("home_exists", $player, ["home_name" => $home["home_name"]]));
-							return;
-						}
-						if ($this->config->isWorldBanned($player->getWorld()->getFolderName())) {
-							$player->sendMessage($this->config->getMessage("banned_world", $player));
-							return;
-						}
-						if ($this->config->shouldConfirmOverwrite()) {
-							$this->showOverwriteConfirmMenu($player, $home["home_name"]);
-						} else {
-							$this->homes->updateHome($player, $home["home_name"]);
-						}
-						return;
-					}
-				}
-				$this->homes->createHome($player, $homeName);
+			$this->homes->createHome($player, $homeName, function(string $storedName) use ($player) : void {
+				$this->showOverwriteConfirmMenu($player, $storedName);
 			});
 		}));
 	}

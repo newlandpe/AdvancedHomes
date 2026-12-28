@@ -75,9 +75,9 @@ final class Main extends PluginBase {
 		}
 
 		$this->databaseManager = new DatabaseManager($this->database);
-		$this->homeManager = new HomeManager($this->databaseManager, $this->configManager);
 		$this->teleportManager = new TeleportManager($this, $this->configManager);
-		$this->formManager = new FormManager($this->configManager, $this->homeManager, $this->teleportManager);
+		$this->homeManager = new HomeManager($this->databaseManager, $this->configManager, $this->teleportManager);
+		$this->formManager = new FormManager($this->configManager, $this->homeManager);
 		$this->getServer()->getCommandMap()->registerAll($this->getName(), [
 			new HomeCommand($this),
 			new SetHomeCommand($this),

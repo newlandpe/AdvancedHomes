@@ -4,13 +4,15 @@ declare(strict_types=1);
 
 namespace Newlandpe\AdvancedHomes;
 
+use Closure;
 use pocketmine\player\Player;
 
 final class HomeManager {
 
 	public function __construct(
 		private DatabaseManager $database,
-		private ConfigManager $config
+		private ConfigManager $config,
+		private TeleportManager $teleports
 	) {}
 
 	/** @param callable(array<int, array{home_name: string, x: float, y: float, z: float, world: string}>): void $onSuccess */
@@ -47,7 +49,38 @@ final class HomeManager {
 		});
 	}
 
-	public function createHome(Player $player, string $homeName) : void {
+	public function teleportToHome(Player $player, string $homeName) : void {
+		$this->findHome($player, $homeName, function(array $home) use ($player) : void {
+			$this->startTeleport($player, $home);
+		});
+	}
+
+	/** @param array{home_name: string, x: float, y: float, z: float, world: string} $home */
+	public function teleportToHomeData(Player $player, array $home) : void {
+		$this->startTeleport($player, $home);
+	}
+
+	/** @param array{home_name: string, x: float, y: float, z: float, world: string} $home */
+	private function startTeleport(Player $player, array $home) : void {
+		if (!$player->isOnline()) {
+			return;
+		}
+		if ($this->teleports->isTeleporting($player->getName())) {
+			$player->sendMessage($this->config->getMessage("teleport_in_progress", $player));
+			return;
+		}
+		$this->teleports->startTeleportCountdown(
+			$player,
+			$home["home_name"],
+			(float) $home["x"],
+			(float) $home["y"],
+			(float) $home["z"],
+			$home["world"]
+		);
+	}
+
+	/** @param (Closure(string): void)|null $onOverwriteConfirm */
+	public function createHome(Player $player, string $homeName, ?Closure $onOverwriteConfirm = null) : void {
 		$homeName = trim($homeName);
 		if ($homeName === "") {
 			$player->sendMessage($this->config->getMessage("empty_name", $player));
@@ -71,6 +104,10 @@ final class HomeManager {
 					$storedName = $home["home_name"];
 					if (!$this->config->isOverwriteAllowed()) {
 						$player->sendMessage($this->config->getMessage("home_exists", $player, ["home_name" => $storedName]));
+						return;
+					}
+					if ($onOverwriteConfirm !== null && $this->config->shouldConfirmOverwrite()) {
+						$onOverwriteConfirm($storedName);
 						return;
 					}
 					$this->database->updateHome(

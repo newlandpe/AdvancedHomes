@@ -33,23 +33,7 @@ final class HomeCommand extends Command implements PluginOwned {
 		}
 
 		if ($args !== []) {
-			$this->plugin->getHomeManager()->findHome($sender, implode(" ", $args), function(array $home) use ($sender) : void {
-				if (!$sender->isOnline()) {
-					return;
-				}
-				if ($this->plugin->getTeleportManager()->isTeleporting($sender->getName())) {
-					$sender->sendMessage($this->plugin->getConfigManager()->getMessage("teleport_in_progress", $sender));
-					return;
-				}
-				$this->plugin->getTeleportManager()->startTeleportCountdown(
-					$sender,
-					$home["home_name"],
-					(float) $home["x"],
-					(float) $home["y"],
-					(float) $home["z"],
-					$home["world"]
-				);
-			});
+			$this->plugin->getHomeManager()->teleportToHome($sender, implode(" ", $args));
 			return true;
 		}
 
