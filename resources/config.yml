@@ -22,6 +22,7 @@ banned_worlds:
 teleport:
   countdown_seconds: 6
 
-overwrite:
-  enabled: true # Allow overwriting an existing home with /sethome.
-  confirm: true # Show a confirmation modal in the /sethome form before overwriting (only applies when enabled is true).
+# Allow overwriting an existing home with /sethome.
+allow_overwrite: true
+# Show a confirmation modal in the /sethome form before overwriting (only applies when allow_overwrite is true).
+confirm_overwrite: true
