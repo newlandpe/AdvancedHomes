@@ -21,3 +21,6 @@ banned_worlds:
 
 teleport:
   countdown_seconds: 6
+
+# Allow overwriting an existing home with /sethome.
+allow_overwrite: true
