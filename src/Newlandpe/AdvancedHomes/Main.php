@@ -9,7 +9,6 @@ use Newlandpe\AdvancedHomes\Command\HomeCommand;
 use Newlandpe\AdvancedHomes\Command\SetHomeCommand;
 use Newlandpe\AdvancedHomes\Manager\ConfigManager;
 use Newlandpe\AdvancedHomes\Manager\DatabaseManager;
-use Newlandpe\AdvancedHomes\Manager\FormManager;
 use Newlandpe\AdvancedHomes\Manager\HomeManager;
 use Newlandpe\AdvancedHomes\Manager\TeleportManager;
 use Newlandpe\AdvancedHomes\RankProvider\PurePermsRankProvider;
@@ -29,7 +28,6 @@ final class Main extends PluginBase {
 	private ?ConfigManager $configManager = null;
 	private ?HomeManager $homeManager = null;
 	private ?TeleportManager $teleportManager = null;
-	private ?FormManager $formManager = null;
 
 	protected function onEnable() : void {
 		$this->saveDefaultConfig();
@@ -81,7 +79,6 @@ final class Main extends PluginBase {
 		$this->databaseManager = new DatabaseManager($this->database);
 		$this->teleportManager = new TeleportManager($this, $this->configManager);
 		$this->homeManager = new HomeManager($this->databaseManager, $this->configManager, $this->teleportManager);
-		$this->formManager = new FormManager($this->configManager, $this->homeManager);
 		$this->getServer()->getCommandMap()->registerAll($this->getName(), [
 			new HomeCommand($this),
 			new SetHomeCommand($this),
@@ -122,9 +119,5 @@ final class Main extends PluginBase {
 
 	public function getTeleportManager() : TeleportManager {
 		return $this->teleportManager;
-	}
-
-	public function getFormManager() : FormManager {
-		return $this->formManager;
 	}
 }
