@@ -62,6 +62,9 @@ banned_worlds:
 
 teleport:
   countdown_seconds: 6
+
+# Allow overwriting an existing home with /sethome.
+allow_overwrite: true
 ```
 
 Home data is stored in `plugin_data/AdvancedHomes/homes.db`. The database type is SQLite. Set `home_limits.adapter` to the installed rank plugin you want to use. Rank names under `home_limits.ranks` must match that plugin.
