@@ -68,6 +68,10 @@ Home data is stored in `plugin_data/AdvancedHomes/homes.db`. The database type i
 
 When `home_limits.inherit` is enabled, a player's limit also considers configured limits from inherited ranks. This currently applies to PurePerms group inheritance; RankSystem uses the player's highest rank only.
 
+## Migration
+
+- [From 1.0.0](docs/migration/from-1.0.0.md)
+
 ## Contributing
 
 Contributions are welcome and appreciated! Here's how you can contribute:
