@@ -7,6 +7,7 @@ namespace Newlandpe\AdvancedHomes;
 use Newlandpe\AdvancedHomes\Command\DeleteHomeCommand;
 use Newlandpe\AdvancedHomes\Command\HomeCommand;
 use Newlandpe\AdvancedHomes\Command\SetHomeCommand;
+use Newlandpe\AdvancedHomes\Form\FormManager;
 use Newlandpe\AdvancedHomes\RankProvider\PurePermsRankProvider;
 use Newlandpe\AdvancedHomes\RankProvider\RankSystemRankProvider;
 use Newlandpe\Language\PluginTranslator;
