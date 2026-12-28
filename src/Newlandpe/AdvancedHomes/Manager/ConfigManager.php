@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Newlandpe\AdvancedHomes;
+namespace Newlandpe\AdvancedHomes\Manager;
 
 use Newlandpe\AdvancedHomes\RankProvider\RankProvider;
 use Newlandpe\Language\PluginTranslator;

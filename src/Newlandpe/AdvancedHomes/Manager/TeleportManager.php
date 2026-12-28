@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Newlandpe\AdvancedHomes;
+namespace Newlandpe\AdvancedHomes\Manager;
 
+use Newlandpe\AdvancedHomes\Main;
 use Newlandpe\BossBar\BossBar;
 use pocketmine\event\Listener;
 use pocketmine\event\player\PlayerQuitEvent;

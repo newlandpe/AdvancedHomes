@@ -6,7 +6,7 @@ namespace Newlandpe\AdvancedHomes\Form;
 
 use Closure;
 use jojoe77777\FormAPI\SimpleForm;
-use Newlandpe\AdvancedHomes\ConfigManager;
+use Newlandpe\AdvancedHomes\Manager\ConfigManager;
 use pocketmine\player\Player;
 
 final class HomeListForm extends SimpleForm {

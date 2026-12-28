@@ -2,10 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Newlandpe\AdvancedHomes\Form;
+namespace Newlandpe\AdvancedHomes\Manager;
 
-use Newlandpe\AdvancedHomes\ConfigManager;
-use Newlandpe\AdvancedHomes\HomeManager;
+use Newlandpe\AdvancedHomes\Form\DeleteHomeForm;
+use Newlandpe\AdvancedHomes\Form\HomeListForm;
+use Newlandpe\AdvancedHomes\Form\OverwriteConfirmForm;
+use Newlandpe\AdvancedHomes\Form\SetHomeForm;
 use pocketmine\player\Player;
 
 final class FormManager {
