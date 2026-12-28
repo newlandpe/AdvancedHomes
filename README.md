@@ -65,6 +65,8 @@ teleport:
 
 # Allow overwriting an existing home with /sethome.
 allow_overwrite: true
+# Show a confirmation modal in the /sethome form before overwriting (only applies when allow_overwrite is true).
+confirm_overwrite: true
 ```
 
 Home data is stored in `plugin_data/AdvancedHomes/homes.db`. The database type is SQLite. Set `home_limits.adapter` to the installed rank plugin you want to use. Rank names under `home_limits.ranks` must match that plugin.
