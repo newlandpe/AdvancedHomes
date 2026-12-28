@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Newlandpe\AdvancedHomes\Command;
 
+use Newlandpe\AdvancedHomes\Form\DeleteHomeForm;
 use Newlandpe\AdvancedHomes\Main;
 use pocketmine\command\Command;
 use pocketmine\command\CommandSender;
@@ -33,7 +34,20 @@ final class DeleteHomeCommand extends Command implements PluginOwned {
 			return true;
 		}
 
-		$this->plugin->getFormManager()->showDeleteHomeMenu($sender);
+		$homes = $this->plugin->getHomeManager();
+		$config = $this->plugin->getConfigManager();
+		$homes->getPlayerHomes($sender, static function(array $playerHomes) use ($sender, $homes, $config) : void {
+			if (!$sender->isOnline()) {
+				return;
+			}
+			if ($playerHomes === []) {
+				$sender->sendMessage($config->getMessage("no_homes", $sender));
+				return;
+			}
+			$sender->sendForm(new DeleteHomeForm($sender, $playerHomes, $config, static function(Player $player, string $homeName) use ($homes) : void {
+				$homes->deleteHome($player, $homeName);
+			}));
+		});
 		return true;
 	}
 

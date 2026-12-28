@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Newlandpe\AdvancedHomes\Command;
 
+use Newlandpe\AdvancedHomes\Form\OverwriteConfirmForm;
+use Newlandpe\AdvancedHomes\Form\SetHomeForm;
 use Newlandpe\AdvancedHomes\Main;
 use pocketmine\command\Command;
 use pocketmine\command\CommandSender;
@@ -33,7 +35,17 @@ final class SetHomeCommand extends Command implements PluginOwned {
 			return true;
 		}
 
-		$this->plugin->getFormManager()->showSetHomeMenu($sender);
+		$config = $this->plugin->getConfigManager();
+		$homes = $this->plugin->getHomeManager();
+		$sender->sendForm(new SetHomeForm($sender, $config, static function(Player $player, string $homeName) use ($config, $homes) : void {
+			$homes->createHome($player, $homeName, static function(string $storedName) use ($player, $config, $homes) : void {
+				$player->sendForm(new OverwriteConfirmForm($player, $storedName, $config, static function(Player $player, bool $confirmed) use ($storedName, $homes) : void {
+					if ($confirmed) {
+						$homes->updateHome($player, $storedName);
+					}
+				}));
+			});
+		}));
 		return true;
 	}
 
