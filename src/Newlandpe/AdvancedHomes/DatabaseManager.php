@@ -63,6 +63,28 @@ final class DatabaseManager {
 		}, $onError);
 	}
 
+	public function updateHome(
+		string $playerName,
+		string $homeName,
+		float $x,
+		float $y,
+		float $z,
+		string $worldName,
+		callable $onSuccess,
+		callable $onError
+	) : void {
+		$this->database->executeChange("update_home", [
+			"player_name" => strtolower($playerName),
+			"home_name" => $homeName,
+			"x" => $x,
+			"y" => $y,
+			"z" => $z,
+			"world" => $worldName,
+		], static function(int $affectedRows) use ($onSuccess) : void {
+			$onSuccess($affectedRows > 0);
+		}, $onError);
+	}
+
 	public function close() : void {
 		$this->initialized = false;
 		$this->database->close();

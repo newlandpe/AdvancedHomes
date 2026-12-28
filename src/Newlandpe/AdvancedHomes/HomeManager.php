@@ -96,6 +96,46 @@ final class HomeManager {
 		});
 	}
 
+	public function updateHome(Player $player, string $homeName) : void {
+		$homeName = trim($homeName);
+		if ($homeName === "") {
+			$player->sendMessage($this->config->getMessage("empty_name", $player));
+			return;
+		}
+		if ($this->config->isWorldBanned($player->getWorld()->getFolderName())) {
+			$player->sendMessage($this->config->getMessage("banned_world", $player));
+			return;
+		}
+
+		$this->findHome($player, $homeName, function(array $home) use ($player) : void {
+			if (!$player->isOnline()) {
+				return;
+			}
+			$worldName = $player->getWorld()->getFolderName();
+			if ($this->config->isWorldBanned($worldName)) {
+				$player->sendMessage($this->config->getMessage("banned_world", $player));
+				return;
+			}
+			$storedName = $home["home_name"];
+			$position = $player->getPosition();
+			$this->database->updateHome(
+				$player->getName(),
+				$storedName,
+				$position->getX(),
+				$position->getY(),
+				$position->getZ(),
+				$worldName,
+				function(bool $updated) use ($player, $storedName) : void {
+					$key = $updated ? "home_updated" : "home_not_found";
+					$player->sendMessage($this->config->getMessage($key, $player, ["home_name" => $storedName]));
+				},
+				function() use ($player) : void {
+					$player->sendMessage($this->config->getMessage("home_create_error", $player));
+				}
+			);
+		});
+	}
+
 	public function deleteHome(Player $player, string $homeName) : void {
 		$this->findHome($player, $homeName, function(array $home) use ($player) : void {
 			$storedName = $home["home_name"];

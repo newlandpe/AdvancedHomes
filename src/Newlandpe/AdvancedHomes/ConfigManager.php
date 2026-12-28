@@ -26,8 +26,9 @@ final class ConfigManager {
 		return $this->translator->translateFor($player, "messages." . $key, $args);
 	}
 
-	public function getMenuText(string $key, ?Player $player = null) : string {
-		return $this->translator->translateFor($player, "forms." . $key);
+	/** @param array<string, mixed> $args */
+	public function getMenuText(string $key, ?Player $player = null, array $args = []) : string {
+		return $this->translator->translateFor($player, "forms." . $key, $args);
 	}
 
 	public function getMaxHomes(Player $player) : int {

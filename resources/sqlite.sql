@@ -34,3 +34,14 @@ VALUES (:player_name, :home_name, :x, :y, :z, :world);
 DELETE FROM homes
 WHERE player_name = :player_name AND home_name = :home_name;
 -- #}
+-- #{ update_home
+-- # :player_name string
+-- # :home_name string
+-- # :x float
+-- # :y float
+-- # :z float
+-- # :world string
+UPDATE homes
+SET x = :x, y = :y, z = :z, world = :world
+WHERE player_name = :player_name AND home_name = :home_name;
+-- #}

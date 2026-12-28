@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Newlandpe\AdvancedHomes;
 
 use jojoe77777\FormAPI\CustomForm;
+use jojoe77777\FormAPI\ModalForm;
 use jojoe77777\FormAPI\SimpleForm;
 use pocketmine\player\Player;
 
@@ -52,7 +53,29 @@ final class FormManager {
 			if ($data === null) {
 				return;
 			}
-			$this->homes->createHome($player, trim((string) ($data["home_name"] ?? "")));
+			$homeName = trim((string) ($data["home_name"] ?? ""));
+			if ($homeName === "") {
+				$player->sendMessage($this->config->getMessage("empty_name", $player));
+				return;
+			}
+
+			$this->homes->getPlayerHomes($player, function(array $homes) use ($player, $homeName) : void {
+				if (!$player->isOnline()) {
+					return;
+				}
+				$target = mb_strtolower($homeName);
+				foreach ($homes as $home) {
+					if (mb_strtolower($home["home_name"]) === $target) {
+						if ($this->config->isWorldBanned($player->getWorld()->getFolderName())) {
+							$player->sendMessage($this->config->getMessage("banned_world", $player));
+							return;
+						}
+						$this->showOverwriteConfirmMenu($player, $home["home_name"]);
+						return;
+					}
+				}
+				$this->homes->createHome($player, $homeName);
+			});
 		});
 		$form->setTitle($this->config->getMenuText("set_title", $player));
 		$form->addInput(
@@ -61,6 +84,27 @@ final class FormManager {
 			"",
 			"home_name"
 		);
+		$player->sendForm($form);
+	}
+
+	private function showOverwriteConfirmMenu(Player $player, string $homeName) : void {
+		$form = new class(function(Player $player, bool $confirmed) use ($homeName) : void {
+			if ($confirmed) {
+				$this->homes->updateHome($player, $homeName);
+			}
+		}) extends ModalForm {
+			/** @param mixed $data */
+			public function handleResponse(Player $player, $data) : void {
+				//a closed window sends null, which ModalForm rejects with a critical error
+				if ($data !== null) {
+					parent::handleResponse($player, $data);
+				}
+			}
+		};
+		$form->setTitle($this->config->getMenuText("overwrite_title", $player));
+		$form->setContent($this->config->getMenuText("overwrite_content", $player, ["home_name" => $homeName]));
+		$form->setButton1($this->config->getMenuText("overwrite_confirm", $player));
+		$form->setButton2($this->config->getMenuText("overwrite_cancel", $player));
 		$player->sendForm($form);
 	}
 
