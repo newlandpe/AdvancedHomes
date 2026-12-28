@@ -6,7 +6,7 @@ AdvancedHomes is a PocketMine-MP plugin that lets players create, manage, and te
 
 ## Features
 
-- **Home Management:** Create homes at your current location, browse saved homes, and delete homes through in-game forms.
+- **Home Management:** Create homes at your current location, browse saved homes, and delete homes through in-game forms or direct command arguments.
 - **Persistent Storage:** Stores home positions in SQLite.
 - **Rank-Based Limits:** Set a default home limit and configure higher limits for RankSystem or PurePerms ranks.
 - **World Restrictions:** Prevent home creation in configured worlds.
@@ -17,9 +17,9 @@ AdvancedHomes is a PocketMine-MP plugin that lets players create, manage, and te
 
 | Command | Permission | Default | Description |
 | --- | --- | --- | --- |
-| `/home` | `advancedhomes.command.home` | `true` | Open the home selection form. |
-| `/sethome` | `advancedhomes.command.sethome` | `true` | Open the form to create a home at your current location. |
-| `/delhome` | `advancedhomes.command.delhome` | `true` | Open the home deletion form. |
+| `/home [name]` | `advancedhomes.command.home` | `true` | Teleport to the named home or open the home selection form. |
+| `/sethome [name]` | `advancedhomes.command.sethome` | `true` | Create a named home at your current location or open the creation form. |
+| `/delhome [name]` | `advancedhomes.command.delhome` | `true` | Delete the named home or open the home deletion form. |
 
 Home limits use one selected adapter, either RankSystem or PurePerms, and one shared rank-name table in `config.yml`. The selected rank plugin must be installed on the server.
 
