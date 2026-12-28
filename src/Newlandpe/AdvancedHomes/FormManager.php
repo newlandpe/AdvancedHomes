@@ -74,7 +74,11 @@ final class FormManager {
 							$player->sendMessage($this->config->getMessage("banned_world", $player));
 							return;
 						}
-						$this->showOverwriteConfirmMenu($player, $home["home_name"]);
+						if ($this->config->shouldConfirmOverwrite()) {
+							$this->showOverwriteConfirmMenu($player, $home["home_name"]);
+						} else {
+							$this->homes->updateHome($player, $home["home_name"]);
+						}
 						return;
 					}
 				}
