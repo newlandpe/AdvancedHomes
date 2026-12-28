@@ -33,9 +33,11 @@ use Newlandpe\AdvancedHomes\manager\ConfigManager;
 use Newlandpe\AdvancedHomes\manager\DatabaseManager;
 use Newlandpe\AdvancedHomes\manager\HomeManager;
 use Newlandpe\AdvancedHomes\manager\TeleportManager;
+use Newlandpe\AdvancedHomes\i18n\PrefixedTranslator;
 use Newlandpe\AdvancedHomes\rank\PurePermsRankProvider;
 use Newlandpe\AdvancedHomes\rank\RankSystemRankProvider;
 use Newlandpe\Language\PluginTranslator;
+use Newlandpe\Language\TranslatorInterface;
 use pocketmine\plugin\PluginBase;
 use poggit\libasynql\DataConnector;
 use poggit\libasynql\libasynql;
@@ -44,7 +46,7 @@ use Throwable;
 
 final class Main extends PluginBase {
 
-	private PluginTranslator $translator;
+	private TranslatorInterface $translator;
 	private ?DataConnector $database = null;
 	private ?DatabaseManager $databaseManager = null;
 	private ?ConfigManager $configManager = null;
@@ -56,11 +58,11 @@ final class Main extends PluginBase {
 		$this->saveResource("languages/en_US.yml");
 		$this->saveResource("languages/uk_UA.yml");
 
-		$this->translator = PluginTranslator::fromDirectory(
+		$this->translator = new PrefixedTranslator(PluginTranslator::fromDirectory(
 			$this,
 			$this->getDataFolder() . "languages",
 			defaultLocale: (string) $this->getConfig()->get("language", "en_US")
-		);
+		));
 
 		$pluginManager = $this->getServer()->getPluginManager();
 		$adapterName = $this->getConfig()->getNested("home_limits.adapter", "RankSystem");
@@ -123,7 +125,7 @@ final class Main extends PluginBase {
 		$this->databaseManager?->close();
 	}
 
-	public function getTranslator() : PluginTranslator {
+	public function getTranslator() : TranslatorInterface {
 		return $this->translator;
 	}
 

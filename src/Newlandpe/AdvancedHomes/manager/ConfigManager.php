@@ -27,7 +27,7 @@ declare(strict_types=1);
 namespace Newlandpe\AdvancedHomes\manager;
 
 use Newlandpe\AdvancedHomes\rank\RankProvider;
-use Newlandpe\Language\PluginTranslator;
+use Newlandpe\Language\TranslatorInterface;
 use pocketmine\player\Player;
 use pocketmine\plugin\PluginBase;
 use pocketmine\utils\Config;
@@ -38,7 +38,7 @@ final class ConfigManager {
 
 	public function __construct(
 		PluginBase $plugin,
-		private PluginTranslator $translator,
+		private TranslatorInterface $translator,
 		private ?RankProvider $rankProvider
 	) {
 		$this->config = $plugin->getConfig();
