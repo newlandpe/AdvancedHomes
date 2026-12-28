@@ -86,7 +86,6 @@ final class Main extends PluginBase {
 		$this->databaseManager->initialize(
 			function() : void {
 				$this->getServer()->getPluginManager()->registerEvents($this->teleportManager, $this);
-				$this->getLogger()->info($this->translator->translate("en_US", "messages.on_enable"));
 			},
 			function(SqlError $error) : void {
 				$this->getLogger()->critical("Could not initialize the homes database: " . $error->getMessage());
