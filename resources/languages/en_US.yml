@@ -9,7 +9,6 @@ messages:
   teleport_success: "You teleported to %home_name%."
   limit_reached: "You have reached your home limit."
   banned_world: "You cannot set a home in this world."
-  home_exists: "A home named %home_name% already exists."
   home_not_found: "Home %home_name% was not found."
   empty_name: "A home name cannot be empty."
   home_create_error: "Could not create that home. Please try again."
