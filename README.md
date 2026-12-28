@@ -70,6 +70,7 @@ When `home_limits.inherit` is enabled, a player's limit also considers configure
 
 ## Migration
 
+- [From 1.0.1](docs/migration/from-1.0.1.md)
 - [From 1.0.0](docs/migration/from-1.0.0.md)
 
 ## Contributing
