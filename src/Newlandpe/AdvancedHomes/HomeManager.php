@@ -58,27 +58,41 @@ final class HomeManager {
 			if (!$player->isOnline()) {
 				return;
 			}
-			if (count($homes) >= $this->config->getMaxHomes($player)) {
-				$player->sendMessage($this->config->getMessage("limit_reached", $player));
-				return;
-			}
-
-			$world = $player->getWorld();
-			$worldName = $world->getFolderName();
+			$worldName = $player->getWorld()->getFolderName();
 			if ($this->config->isWorldBanned($worldName)) {
 				$player->sendMessage($this->config->getMessage("banned_world", $player));
 				return;
 			}
 
+			$position = $player->getPosition();
 			$target = mb_strtolower($homeName);
 			foreach ($homes as $home) {
 				if (mb_strtolower($home["home_name"]) === $target) {
-					$player->sendMessage($this->config->getMessage("home_exists", $player, ["home_name" => $homeName]));
+					$storedName = $home["home_name"];
+					$this->database->updateHome(
+						$player->getName(),
+						$storedName,
+						$position->getX(),
+						$position->getY(),
+						$position->getZ(),
+						$worldName,
+						function(bool $updated) use ($player, $storedName) : void {
+							$key = $updated ? "home_updated" : "home_not_found";
+							$player->sendMessage($this->config->getMessage($key, $player, ["home_name" => $storedName]));
+						},
+						function() use ($player) : void {
+							$player->sendMessage($this->config->getMessage("home_create_error", $player));
+						}
+					);
 					return;
 				}
 			}
 
-			$position = $player->getPosition();
+			if (count($homes) >= $this->config->getMaxHomes($player)) {
+				$player->sendMessage($this->config->getMessage("limit_reached", $player));
+				return;
+			}
+
 			$this->database->createHome(
 				$player->getName(),
 				$homeName,
