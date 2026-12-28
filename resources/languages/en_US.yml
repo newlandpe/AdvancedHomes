@@ -17,7 +17,7 @@ messages:
   teleport_in_progress: "You are already teleporting. Please wait."
   teleport_countdown: "Teleporting to %home_name% in %seconds% seconds..."
 
-menus:
+forms:
   home_title: "Your Homes"
   home_content: "Choose a home to teleport to:"
   del_title: "Delete a Home"

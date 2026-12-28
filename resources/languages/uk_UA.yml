@@ -17,7 +17,7 @@ messages:
   teleport_in_progress: "Ви вже телепортуєтеся. Зачекайте."
   teleport_countdown: "Телепортація до %home_name% через %seconds% с..."
 
-menus:
+forms:
   home_title: "Ваші домівки"
   home_content: "Оберіть домівку для телепортації:"
   del_title: "Видалити домівку"

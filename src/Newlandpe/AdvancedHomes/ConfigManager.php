@@ -27,7 +27,7 @@ final class ConfigManager {
 	}
 
 	public function getMenuText(string $key, ?Player $player = null) : string {
-		return $this->translator->translateFor($player, "menus." . $key);
+		return $this->translator->translateFor($player, "forms." . $key);
 	}
 
 	public function getMaxHomes(Player $player) : int {
