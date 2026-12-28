@@ -66,6 +66,10 @@ final class FormManager {
 				$target = mb_strtolower($homeName);
 				foreach ($homes as $home) {
 					if (mb_strtolower($home["home_name"]) === $target) {
+						if (!$this->config->isOverwriteAllowed()) {
+							$player->sendMessage($this->config->getMessage("home_exists", $player, ["home_name" => $home["home_name"]]));
+							return;
+						}
 						if ($this->config->isWorldBanned($player->getWorld()->getFolderName())) {
 							$player->sendMessage($this->config->getMessage("banned_world", $player));
 							return;

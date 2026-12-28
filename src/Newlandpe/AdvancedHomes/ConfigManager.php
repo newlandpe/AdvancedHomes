@@ -74,6 +74,10 @@ final class ConfigManager {
 		return false;
 	}
 
+	public function isOverwriteAllowed() : bool {
+		return (bool) $this->config->get("allow_overwrite", true);
+	}
+
 	public function getTeleportCountdownSeconds() : int {
 		$teleport = $this->config->get("teleport", []);
 		return max(0, (int) (is_array($teleport) ? ($teleport["countdown_seconds"] ?? 6) : 6));

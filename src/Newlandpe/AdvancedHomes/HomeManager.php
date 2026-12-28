@@ -69,6 +69,10 @@ final class HomeManager {
 			foreach ($homes as $home) {
 				if (mb_strtolower($home["home_name"]) === $target) {
 					$storedName = $home["home_name"];
+					if (!$this->config->isOverwriteAllowed()) {
+						$player->sendMessage($this->config->getMessage("home_exists", $player, ["home_name" => $storedName]));
+						return;
+					}
 					$this->database->updateHome(
 						$player->getName(),
 						$storedName,
@@ -114,6 +118,10 @@ final class HomeManager {
 		$homeName = trim($homeName);
 		if ($homeName === "") {
 			$player->sendMessage($this->config->getMessage("empty_name", $player));
+			return;
+		}
+		if (!$this->config->isOverwriteAllowed()) {
+			$player->sendMessage($this->config->getMessage("home_exists", $player, ["home_name" => $homeName]));
 			return;
 		}
 		if ($this->config->isWorldBanned($player->getWorld()->getFolderName())) {
