@@ -9,6 +9,7 @@ messages:
   teleport_success: "Ви телепортувалися до домівки %home_name%."
   limit_reached: "Ви досягли ліміту домівок."
   banned_world: "У цьому світі не можна встановлювати домівки."
+  home_exists: "Домівка з назвою %home_name% вже існує."
   home_not_found: "Домівку %home_name% не знайдено."
   empty_name: "Назва домівки не може бути порожньою."
   home_create_error: "Не вдалося створити домівку. Спробуйте ще раз."
