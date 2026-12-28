@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Newlandpe\AdvancedHomes\manager;
 
+use Newlandpe\AdvancedHomes\event\HomeTeleportCancelEvent;
+use Newlandpe\AdvancedHomes\event\HomeTeleportEvent;
+use Newlandpe\AdvancedHomes\event\HomeTeleportStartEvent;
 use Newlandpe\AdvancedHomes\Main;
 use Newlandpe\BossBar\BossBar;
 use pocketmine\event\Listener;
@@ -16,7 +19,7 @@ use pocketmine\world\Position;
 
 final class TeleportManager implements Listener {
 
-	/** @var array<string, array{handler: TaskHandler, bar: BossBar}> */
+	/** @var array<string, array{player: Player, homeName: string, handler: TaskHandler, bar: BossBar}> */
 	private array $teleports = [];
 
 	public function __construct(private Main $plugin, private ConfigManager $config) {}
@@ -42,35 +45,48 @@ final class TeleportManager implements Listener {
 			return;
 		}
 
-		$countdown = $this->config->getTeleportCountdownSeconds();
+		$destination = new Position($x, $y, $z, $world);
+		$startEvent = new HomeTeleportStartEvent($player, $homeName, $destination, $this->config->getTeleportCountdownSeconds());
+		$startEvent->call();
+		if ($startEvent->isCancelled()) {
+			return;
+		}
+
+		$destination = $startEvent->getDestination();
+		$countdown = $startEvent->getCountdownSeconds();
+		if ($countdown <= 0) {
+			$this->executeTeleport($player, $homeName, $destination);
+			return;
+		}
+
 		$bar = (new BossBar(
 			$this->config->getMessage("teleport_countdown", $player, ["home_name" => $homeName, "seconds" => (string) $countdown]),
 			1.0,
 			BossBarColor::PINK
 		))->showTo($player);
 
+		$totalSeconds = $countdown;
 		$secondsLeft = $countdown;
 		$handler = $this->plugin->getScheduler()->scheduleRepeatingTask(new ClosureTask(function() use (
 			$player,
 			$key,
 			$homeName,
-			$x,
-			$y,
-			$z,
-			$world,
+			$destination,
 			$bar,
+			$totalSeconds,
 			&$secondsLeft
 		) : void {
 			if (!$player->isConnected()) {
-				$this->cancelTeleport($key);
+				$this->cancelTeleport($key, HomeTeleportCancelEvent::REASON_QUIT);
 				return;
 			}
 
 			--$secondsLeft;
 			if ($secondsLeft <= 0) {
-				$player->teleport(new Position($x, $y, $z, $world));
-				$player->sendMessage($this->config->getMessage("teleport_success", $player, ["home_name" => $homeName]));
-				$this->cancelTeleport($key);
+				$this->clearTeleport($key);
+				if (!$this->executeTeleport($player, $homeName, $destination)) {
+					(new HomeTeleportCancelEvent($player, $homeName, HomeTeleportCancelEvent::REASON_CANCELLED))->call();
+				}
 				return;
 			}
 
@@ -78,30 +94,59 @@ final class TeleportManager implements Listener {
 				"home_name" => $homeName,
 				"seconds" => (string) $secondsLeft,
 			]));
-			$bar->setProgress($secondsLeft / max(1, $this->config->getTeleportCountdownSeconds()));
+			$bar->setProgress($secondsLeft / $totalSeconds);
 		}), 20);
 
-		$this->teleports[$key] = ["handler" => $handler, "bar" => $bar];
+		$this->teleports[$key] = [
+			"player" => $player,
+			"homeName" => $homeName,
+			"handler" => $handler,
+			"bar" => $bar,
+		];
 	}
 
 	public function cancelAll() : void {
 		foreach (array_keys($this->teleports) as $playerName) {
-			$this->cancelTeleport($playerName);
+			$this->cancelTeleport($playerName, HomeTeleportCancelEvent::REASON_SHUTDOWN);
 		}
 	}
 
 	public function onPlayerQuit(PlayerQuitEvent $event) : void {
-		$this->cancelTeleport(strtolower($event->getPlayer()->getName()));
+		$this->cancelTeleport($event->getPlayer()->getName(), HomeTeleportCancelEvent::REASON_QUIT);
 	}
 
-	private function cancelTeleport(string $playerName) : void {
-		$teleport = $this->teleports[$playerName] ?? null;
+	public function cancelTeleport(string $playerName, string $reason = HomeTeleportCancelEvent::REASON_CANCELLED) : bool {
+		$teleport = $this->clearTeleport(strtolower($playerName));
 		if ($teleport === null) {
-			return;
+			return false;
+		}
+
+		(new HomeTeleportCancelEvent($teleport["player"], $teleport["homeName"], $reason))->call();
+		return true;
+	}
+
+	private function executeTeleport(Player $player, string $homeName, Position $destination) : bool {
+		$event = new HomeTeleportEvent($player, $homeName, $destination);
+		$event->call();
+		if ($event->isCancelled()) {
+			return false;
+		}
+
+		$player->teleport($event->getDestination());
+		$player->sendMessage($this->config->getMessage("teleport_success", $player, ["home_name" => $homeName]));
+		return true;
+	}
+
+	/** @return array{player: Player, homeName: string, handler: TaskHandler, bar: BossBar}|null */
+	private function clearTeleport(string $key) : ?array {
+		$teleport = $this->teleports[$key] ?? null;
+		if ($teleport === null) {
+			return null;
 		}
 
 		$teleport["handler"]->cancel();
 		$teleport["bar"]->hideFromAll();
-		unset($this->teleports[$playerName]);
+		unset($this->teleports[$key]);
+		return $teleport;
 	}
 }

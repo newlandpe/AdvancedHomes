@@ -5,6 +5,10 @@ declare(strict_types=1);
 namespace Newlandpe\AdvancedHomes\manager;
 
 use Closure;
+use Newlandpe\AdvancedHomes\event\HomeCreateEvent;
+use Newlandpe\AdvancedHomes\event\HomeDeleteEvent;
+use Newlandpe\AdvancedHomes\event\HomeUpdateEvent;
+use pocketmine\math\Vector3;
 use pocketmine\player\Player;
 
 final class HomeManager {
@@ -97,7 +101,6 @@ final class HomeManager {
 				return;
 			}
 
-			$position = $player->getPosition();
 			$target = mb_strtolower($homeName);
 			foreach ($homes as $home) {
 				if (mb_strtolower($home["home_name"]) === $target) {
@@ -110,7 +113,7 @@ final class HomeManager {
 						$onOverwriteConfirm($storedName);
 						return;
 					}
-					$this->persistUpdate($player, $storedName, $worldName);
+					$this->persistUpdate($player, $storedName);
 					return;
 				}
 			}
@@ -120,13 +123,20 @@ final class HomeManager {
 				return;
 			}
 
+			$event = new HomeCreateEvent($player, $homeName, $player->getPosition());
+			$event->call();
+			if ($event->isCancelled()) {
+				return;
+			}
+
+			$position = $event->getPosition();
 			$this->database->createHome(
 				$player->getName(),
 				$homeName,
 				$position->getX(),
 				$position->getY(),
 				$position->getZ(),
-				$worldName,
+				$position->getWorld()->getFolderName(),
 				function() use ($player, $homeName) : void {
 					$player->sendMessage($this->config->getMessage("home_created", $player, ["home_name" => $homeName]));
 				},
@@ -161,19 +171,25 @@ final class HomeManager {
 				$player->sendMessage($this->config->getMessage("banned_world", $player));
 				return;
 			}
-			$this->persistUpdate($player, $home["home_name"], $worldName);
+			$this->persistUpdate($player, $home["home_name"]);
 		});
 	}
 
-	private function persistUpdate(Player $player, string $storedName, string $worldName) : void {
-		$position = $player->getPosition();
+	private function persistUpdate(Player $player, string $storedName) : void {
+		$event = new HomeUpdateEvent($player, $storedName, $player->getPosition());
+		$event->call();
+		if ($event->isCancelled()) {
+			return;
+		}
+
+		$position = $event->getPosition();
 		$this->database->updateHome(
 			$player->getName(),
 			$storedName,
 			$position->getX(),
 			$position->getY(),
 			$position->getZ(),
-			$worldName,
+			$position->getWorld()->getFolderName(),
 			function(bool $updated) use ($player, $storedName) : void {
 				$key = $updated ? "home_updated" : "home_not_found";
 				$player->sendMessage($this->config->getMessage($key, $player, ["home_name" => $storedName]));
@@ -187,6 +203,16 @@ final class HomeManager {
 	public function deleteHome(Player $player, string $homeName) : void {
 		$this->findHome($player, $homeName, function(array $home) use ($player) : void {
 			$storedName = $home["home_name"];
+			$event = new HomeDeleteEvent(
+				$player,
+				$storedName,
+				new Vector3((float) $home["x"], (float) $home["y"], (float) $home["z"]),
+				$home["world"]
+			);
+			$event->call();
+			if ($event->isCancelled()) {
+				return;
+			}
 			$this->database->deleteHome(
 				$player->getName(),
 				$storedName,
