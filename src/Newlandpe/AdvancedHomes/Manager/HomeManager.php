@@ -110,21 +110,7 @@ final class HomeManager {
 						$onOverwriteConfirm($storedName);
 						return;
 					}
-					$this->database->updateHome(
-						$player->getName(),
-						$storedName,
-						$position->getX(),
-						$position->getY(),
-						$position->getZ(),
-						$worldName,
-						function(bool $updated) use ($player, $storedName) : void {
-							$key = $updated ? "home_updated" : "home_not_found";
-							$player->sendMessage($this->config->getMessage($key, $player, ["home_name" => $storedName]));
-						},
-						function() use ($player) : void {
-							$player->sendMessage($this->config->getMessage("home_create_error", $player));
-						}
-					);
+					$this->persistUpdate($player, $storedName, $worldName);
 					return;
 				}
 			}
@@ -175,24 +161,27 @@ final class HomeManager {
 				$player->sendMessage($this->config->getMessage("banned_world", $player));
 				return;
 			}
-			$storedName = $home["home_name"];
-			$position = $player->getPosition();
-			$this->database->updateHome(
-				$player->getName(),
-				$storedName,
-				$position->getX(),
-				$position->getY(),
-				$position->getZ(),
-				$worldName,
-				function(bool $updated) use ($player, $storedName) : void {
-					$key = $updated ? "home_updated" : "home_not_found";
-					$player->sendMessage($this->config->getMessage($key, $player, ["home_name" => $storedName]));
-				},
-				function() use ($player) : void {
-					$player->sendMessage($this->config->getMessage("home_create_error", $player));
-				}
-			);
+			$this->persistUpdate($player, $home["home_name"], $worldName);
 		});
+	}
+
+	private function persistUpdate(Player $player, string $storedName, string $worldName) : void {
+		$position = $player->getPosition();
+		$this->database->updateHome(
+			$player->getName(),
+			$storedName,
+			$position->getX(),
+			$position->getY(),
+			$position->getZ(),
+			$worldName,
+			function(bool $updated) use ($player, $storedName) : void {
+				$key = $updated ? "home_updated" : "home_not_found";
+				$player->sendMessage($this->config->getMessage($key, $player, ["home_name" => $storedName]));
+			},
+			function() use ($player) : void {
+				$player->sendMessage($this->config->getMessage("home_create_error", $player));
+			}
+		);
 	}
 
 	public function deleteHome(Player $player, string $homeName) : void {
