@@ -27,7 +27,7 @@ final class ConfigManager {
 	}
 
 	/** @param array<string, mixed> $args */
-	public function getMenuText(string $key, ?Player $player = null, array $args = []) : string {
+	public function getFormText(string $key, ?Player $player = null, array $args = []) : string {
 		return $this->translator->translateFor($player, "forms." . $key, $args);
 	}
 

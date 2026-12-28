@@ -39,8 +39,8 @@ final class FormManager {
 					$home["world"]
 				);
 			});
-			$form->setTitle($this->config->getMenuText("home_title", $player));
-			$form->setContent($this->config->getMenuText("home_content", $player));
+			$form->setTitle($this->config->getFormText("home_title", $player));
+			$form->setContent($this->config->getFormText("home_content", $player));
 			foreach ($homes as $home) {
 				$form->addButton($home["home_name"]);
 			}
@@ -85,10 +85,10 @@ final class FormManager {
 				$this->homes->createHome($player, $homeName);
 			});
 		});
-		$form->setTitle($this->config->getMenuText("set_title", $player));
+		$form->setTitle($this->config->getFormText("set_title", $player));
 		$form->addInput(
-			$this->config->getMenuText("set_input_text", $player),
-			$this->config->getMenuText("set_input_hint", $player),
+			$this->config->getFormText("set_input_text", $player),
+			$this->config->getFormText("set_input_hint", $player),
 			"",
 			"home_name"
 		);
@@ -109,10 +109,10 @@ final class FormManager {
 				}
 			}
 		};
-		$form->setTitle($this->config->getMenuText("overwrite_title", $player));
-		$form->setContent($this->config->getMenuText("overwrite_content", $player, ["home_name" => $homeName]));
-		$form->setButton1($this->config->getMenuText("overwrite_confirm", $player));
-		$form->setButton2($this->config->getMenuText("overwrite_cancel", $player));
+		$form->setTitle($this->config->getFormText("overwrite_title", $player));
+		$form->setContent($this->config->getFormText("overwrite_content", $player, ["home_name" => $homeName]));
+		$form->setButton1($this->config->getFormText("overwrite_confirm", $player));
+		$form->setButton2($this->config->getFormText("overwrite_cancel", $player));
 		$player->sendForm($form);
 	}
 
@@ -128,8 +128,8 @@ final class FormManager {
 					$this->homes->deleteHome($player, $homes[$choice]["home_name"]);
 				}
 			});
-			$form->setTitle($this->config->getMenuText("del_title", $player));
-			$form->setContent($this->config->getMenuText("del_content", $player));
+			$form->setTitle($this->config->getFormText("del_title", $player));
+			$form->setContent($this->config->getFormText("del_content", $player));
 			foreach ($homes as $home) {
 				$form->addButton($home["home_name"]);
 			}
