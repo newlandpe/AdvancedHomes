@@ -1,5 +1,4 @@
 messages:
-  on_enable: "AdvancedHomes has been enabled."
   command_only_for_players: "This command can only be used by a player."
   database_error: "The homes database is unavailable. Please contact an administrator."
   homes_load_error: "Could not load your homes. Please try again later."

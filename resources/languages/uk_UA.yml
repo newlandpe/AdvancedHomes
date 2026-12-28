@@ -1,5 +1,4 @@
 messages:
-  on_enable: "AdvancedHomes запущено."
   command_only_for_players: "Цю команду може виконати лише гравець."
   database_error: "База домівок недоступна. Зверніться до адміністратора."
   homes_load_error: "Не вдалося завантажити ваші домівки. Спробуйте пізніше."
