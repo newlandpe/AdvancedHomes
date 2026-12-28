@@ -6,7 +6,7 @@ AdvancedHomes is a PocketMine-MP plugin that lets players create, manage, and te
 
 ## Features
 
-- **Home Management:** Create homes at your current location, browse saved homes, and delete homes through in-game forms or direct command arguments.
+- **Home Management:** Create homes at your current location, browse saved homes, and delete homes through in-game forms or direct command arguments. Entering an existing home name in the `/sethome` form asks for confirmation before overwriting.
 - **Persistent Storage:** Stores home positions in SQLite.
 - **Rank-Based Limits:** Set a default home limit and configure higher limits for RankSystem or PurePerms ranks.
 - **World Restrictions:** Prevent home creation in configured worlds.
