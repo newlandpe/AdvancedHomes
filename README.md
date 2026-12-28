@@ -75,6 +75,49 @@ When `home_limits.inherit` is enabled, a player's limit also considers configure
 
 When `allow_overwrite` is enabled, `/sethome <name>` overwrites an existing home immediately, while entering an existing name in the `/sethome` form asks for confirmation unless `confirm_overwrite` is set to `false`.
 
+## Events
+
+AdvancedHomes dispatches custom PocketMine-MP events under the `Newlandpe\AdvancedHomes\event` namespace. All events extend the abstract `HomeEvent` base class, which provides:
+
+- `$event->getPlayer(): Player`
+- `$event->getHomeName(): string`
+
+| Event | Cancellable | Extra Methods | Description |
+| --- | --- | --- | --- |
+| `HomeCreateEvent` | Yes | `getPosition(): Position`, `setPosition(Position): void` | Dispatched before a new home is saved (after world and limit checks). |
+| `HomeUpdateEvent` | Yes | `getPosition(): Position`, `setPosition(Position): void` | Dispatched before an existing home is overwritten. |
+| `HomeDeleteEvent` | Yes | `getPosition(): Vector3`, `getWorldName(): string` | Dispatched before a home is deleted from the database. |
+| `HomeTeleportStartEvent` | Yes | `getDestination(): Position`, `setDestination(Position): void`, `getCountdownSeconds(): int`, `setCountdownSeconds(int): void` | Dispatched before the teleport countdown starts. Setting the countdown to `0` teleports immediately. |
+| `HomeTeleportEvent` | Yes | `getDestination(): Position`, `setDestination(Position): void` | Dispatched immediately before the player is teleported to the home. |
+| `HomeTeleportCancelEvent` | No | `getReason(): string` | Dispatched when an active teleport countdown is cancelled. |
+
+`HomeTeleportCancelEvent::getReason()` returns one of:
+
+- `HomeTeleportCancelEvent::REASON_QUIT` (`"quit"`) — the player disconnected.
+- `HomeTeleportCancelEvent::REASON_CANCELLED` (`"cancelled"`) — cancelled via `TeleportManager::cancelTeleport()` or by cancelling `HomeTeleportEvent`.
+- `HomeTeleportCancelEvent::REASON_SHUTDOWN` (`"shutdown"`) — the plugin is disabling.
+
+```php
+use Newlandpe\AdvancedHomes\event\HomeCreateEvent;
+use Newlandpe\AdvancedHomes\event\HomeTeleportStartEvent;
+use pocketmine\event\Listener;
+
+final class MyHomeListener implements Listener {
+
+    public function onHomeCreate(HomeCreateEvent $event) : void {
+        if ($event->getHomeName() === "spawn") {
+            $event->cancel();
+        }
+    }
+
+    public function onTeleportStart(HomeTeleportStartEvent $event) : void {
+        if ($event->getPlayer()->hasPermission("myplugin.home.instant")) {
+            $event->setCountdownSeconds(0);
+        }
+    }
+}
+```
+
 ## Migration
 
 - [From 1.1.0](docs/migration/from-1.1.0.md)
