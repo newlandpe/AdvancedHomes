@@ -6,7 +6,7 @@ AdvancedHomes is a PocketMine-MP plugin that lets players create, manage, and te
 
 ## Features
 
-- **Home Management:** Create homes at your current location, browse saved homes, and delete homes through in-game forms or direct command arguments. Entering an existing home name in the `/sethome` form asks for confirmation before overwriting.
+- **Home Management:** Create homes at your current location, browse saved homes, and delete homes through in-game forms or direct command arguments.
 - **Persistent Storage:** Stores home positions in SQLite.
 - **Rank-Based Limits:** Set a default home limit and configure higher limits for RankSystem or PurePerms ranks.
 - **World Restrictions:** Prevent home creation in configured worlds.
@@ -72,6 +72,8 @@ confirm_overwrite: true
 Home data is stored in `plugin_data/AdvancedHomes/homes.db`. The database type is SQLite. Set `home_limits.adapter` to the installed rank plugin you want to use. Rank names under `home_limits.ranks` must match that plugin.
 
 When `home_limits.inherit` is enabled, a player's limit also considers configured limits from inherited ranks. This currently applies to PurePerms group inheritance; RankSystem uses the player's highest rank only.
+
+When `allow_overwrite` is enabled, `/sethome <name>` overwrites an existing home immediately, while entering an existing name in the `/sethome` form asks for confirmation unless `confirm_overwrite` is set to `false`.
 
 ## Migration
 
