@@ -1,3 +1,5 @@
+<img src=".github/logo.png" align="right" width="128" alt="AdvancedHomes logo">
+
 # AdvancedHomes
 
 [![Build](https://github.com/newlandpe/AdvancedHomes/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/newlandpe/AdvancedHomes/actions/workflows/build.yml)
