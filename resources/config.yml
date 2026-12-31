@@ -26,3 +26,9 @@ teleport:
 allow_overwrite: true
 # Show a confirmation modal in the /sethome form before overwriting (only applies when allow_overwrite is true).
 confirm_overwrite: true
+
+# SimpleForm button icons: a resource-pack texture path, an HTTP(S) URL, or "" for no icon.
+# Install the NewLand Plugin Icons resource pack to use these default paths.
+button-icons:
+  home-list: "textures/newland/icons/home"
+  delete-home: "textures/newland/icons/trash"
