@@ -33,6 +33,12 @@ Install AdvancedHomes on your PocketMine-MP server by following these steps:
 
 The required virions (`libasynql`, `libBossBar`, `libLanguage`, and `libFormAPI`) are declared in `.poggit.yml` and included in the built PHAR.
 
+## Form Button Icons
+
+The home list and delete-home forms use configurable SimpleForm button icons. Their defaults point to the shared [`NewLand Plugin Icons`](https://github.com/newlandpe/newland-rp/tree/plugin-icons) resource pack. Add that pack to the server's resource stack so clients can render the icons. Set either value to `""` to hide that form's icons, or use another resource-pack path or an HTTP(S) image URL.
+
+The set-home input form and overwrite confirmation modal do not have image fields for their controls in the Bedrock form schema.
+
 ## Configuration
 
 `plugin_data/AdvancedHomes/config.yml`:
@@ -65,6 +71,11 @@ teleport:
 allow_overwrite: true
 # Show a confirmation modal in the /sethome form before overwriting (only applies when allow_overwrite is true).
 confirm_overwrite: true
+
+# SimpleForm button icons: a resource-pack texture path, an HTTP(S) URL, or "" for no icon.
+button-icons:
+  home-list: "textures/newland/icons/home"
+  delete-home: "textures/newland/icons/trash"
 ```
 
 Home data is stored in `plugin_data/AdvancedHomes/homes.db`. The database type is SQLite. Set `home_limits.adapter` to the installed rank plugin you want to use. Rank names under `home_limits.ranks` must match that plugin.
