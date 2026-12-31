@@ -53,6 +53,19 @@ final class ConfigManager {
 		return $this->translator->translateFor($player, "forms." . $key, $args);
 	}
 
+	public function getButtonIcon(string $key) : string {
+		$defaults = [
+			"home-list" => "textures/newland/icons/home",
+			"delete-home" => "textures/newland/icons/trash"
+		];
+		$icons = $this->config->get("button-icons", []);
+		$default = $defaults[$key] ?? "";
+		if(!is_array($icons) || !array_key_exists($key, $icons)){
+			return $default;
+		}
+		return is_string($icons[$key]) ? $icons[$key] : $default;
+	}
+
 	public function getMaxHomes(Player $player) : int {
 		$homeLimits = $this->config->get("home_limits");
 		if (!is_array($homeLimits)) {
