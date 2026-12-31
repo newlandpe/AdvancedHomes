@@ -45,8 +45,9 @@ final class HomeListForm extends SimpleForm {
 		});
 		$this->setTitle($config->getFormText("home_title", $player));
 		$this->setContent($config->getFormText("home_content", $player));
+		$icon = ButtonIcon::fromString($config->getButtonIcon("home-list"));
 		foreach ($homes as $home) {
-			$this->addButton($home["home_name"]);
+			$this->addButton($home["home_name"], $icon->formApiType(), $icon->data());
 		}
 	}
 }
