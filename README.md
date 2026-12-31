@@ -35,7 +35,7 @@ The required virions (`libasynql`, `libBossBar`, `libLanguage`, and `libFormAPI`
 
 ## Form Button Icons
 
-The home list and delete-home forms use configurable SimpleForm button icons. Their defaults point to the shared [`NewLand Plugin Icons`](https://github.com/newlandpe/newland-rp/tree/plugin-icons) resource pack. Add that pack to the server's resource stack so clients can render the icons. Set either value to `""` to hide that form's icons, or use another resource-pack path or an HTTP(S) image URL.
+The home list and delete-home forms use configurable SimpleForm button icons. Their defaults point to the shared [`NewLand Plugin Icons`](https://github.com/newlandpe/plugin-icons-rp) resource pack. Add that pack to the server's resource stack so clients can render the icons. Set either value to `""` to hide that form's icons, or use another resource-pack path or an HTTP(S) image URL.
 
 The set-home input form and overwrite confirmation modal do not have image fields for their controls in the Bedrock form schema.
 
