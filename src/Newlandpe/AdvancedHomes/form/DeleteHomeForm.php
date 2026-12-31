@@ -45,8 +45,9 @@ final class DeleteHomeForm extends SimpleForm {
 		});
 		$this->setTitle($config->getFormText("del_title", $player));
 		$this->setContent($config->getFormText("del_content", $player));
+		$icon = ButtonIcon::fromString($config->getButtonIcon("delete-home"));
 		foreach ($homes as $home) {
-			$this->addButton($home["home_name"]);
+			$this->addButton($home["home_name"], $icon->formApiType(), $icon->data());
 		}
 	}
 }
